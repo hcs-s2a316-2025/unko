@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ウンピーの大冒険（試作）</title>
-<meta name="claude:search" content="ブラウザで遊べる2D横スクロールアクションゲーム「ウンピーの大冒険」。トイレットペーパーのはちまきと赤い長靴のうんこ、ウンピーを動かし、芳香剤ブロックからゴールドうんこやバナナを出してスーパーウンピーに成長し、流すレバーにとびついて巨大な便器に飛び込むとクリア。敵はタワシーノ、ブラシ立てに引っこむブラシガメ、排水管から出るスッポンガブ。激辛カレーで火の玉、チーズでカチコチ、牛乳でゲリラ、とうもろこしでコーン連射、ハンドソープでバブル、くさやでニオイの6つの変身がある。吸盤トラップ、換気扇の上昇気流、水があふれて泳ぐエリア、スッポンのバネ台、逆流スプラッシュ管などのギミックもある。頭のバルブを踏んで倒す中ボスのパイプロボと、流すレバー（大）で渦に流す大ボスのウォシュレット大王とのボス戦もある。お風呂のワールド3-1、夕焼けの城下町のワールド4-1もあり、効果音とスマホ用のタッチボタンに対応。青空とトイレットペーパーの雲のワールド1-1、石鹸の床やトイレットペーパーの橋、排水管ワープのボーナス部屋がある下水道のワールド2-1のほか、クラシックモードと罠だらけのしょぼんモードを選べる。">
+<meta name="claude:search" content="ブラウザで遊べる2D横スクロールアクションゲーム「ウンピーの大冒険」。トイレットペーパーのはちまきと赤い長靴のうんこ、ウンピーを動かし、芳香剤ブロックからゴールドうんこやバナナを出してスーパーウンピーに成長し、流すレバーにとびついて巨大な便器に飛び込むとクリア。敵はタワシーノ、ブラシ立てに引っこむブラシガメ、排水管から出るスッポンガブ。激辛カレーで火の玉、チーズでカチコチ、牛乳でゲリラ、とうもろこしでコーン連射、ハンドソープでバブル、くさやでニオイの6つの変身がある。吸盤トラップ、換気扇の上昇気流、水があふれて泳ぐエリア、スッポンのバネ台、逆流スプラッシュ管などのギミックもある。頭のバルブを踏んで倒す中ボスのパイプロボと、流すレバー（大）で渦に流す大ボスのウォシュレット大王とのボス戦もある。お風呂のワールド3-1、夕焼けの城下町のワールド4-1もあり、効果音とスマホ用のタッチボタンに対応。しょぼんモードは主人公にモザイクがかかり、ピンクの公衆トイレ・森の仮設トイレ・宇宙ステーション・地獄のトイレの4ステージとニセボスを選べる。落ちてくる天井、ニセのゴール、逃げる便器、ニセのウンピーなどの罠がある。青空とトイレットペーパーの雲のワールド1-1、石鹸の床やトイレットペーパーの橋、排水管ワープのボーナス部屋がある下水道のワールド2-1のほか、クラシックモードと罠だらけのしょぼんモードを選べる。">
 <style>
 /* VOICE: いたずらっぽく楽しい、少し汚い
    IDEA: 公衆トイレのタイル壁に埋め込まれたゲーム機
@@ -49,7 +49,7 @@ body{touch-action:manipulation}
 </style>
 <div class="wrap">
   <h1>ウンピーの大冒険（試作）</h1>
-  <p class="sub">ぼうけんモード（ワールド1-1 → 2-1 → パイプロボの砦 → 3-1 → 4-1 → ウォシュレット大王）、クラシックモード、しょぼんモードの3つから選べます。バナナでスーパー、さらにカレー・チーズ・牛乳・とうもろこし・ハンドソープ・くさやで6種類の変身ができます。ゴールは流すレバーにとびついて便器へ。</p>
+  <p class="sub">ぼうけんモード（ワールド1-1 → 2-1 → パイプロボの砦 → 3-1 → 4-1 → ウォシュレット大王）、クラシックモード、しょぼんモード（4ステージ＋ニセボス）から選べます。バナナでスーパー、さらにカレー・チーズ・牛乳・とうもろこし・ハンドソープ・くさやで6種類の変身ができます。ゴールは流すレバーにとびついて便器へ。</p>
   <div class="frame"><canvas id="game" tabindex="0" aria-label="ゲーム画面"></canvas>
     <div id="touch" class="touch" aria-label="スマホ用ボタン">
       <div class="pad"><button data-k="ArrowLeft" aria-label="左">◀</button><button data-k="ArrowDown" aria-label="下">▼</button><button data-k="ArrowRight" aria-label="右">▶</button></div>
@@ -69,7 +69,7 @@ body{touch-action:manipulation}
   <div class="panel">
     <h2>モードとテスト用ボタン</h2>
     <button id="restart">スタートに戻る</button>
-    <div><button id="m_w11">ぼうけんモード</button><button id="m_w21">ワールド2-1</button><button id="m_w31">ワールド3-1</button><button id="m_w41">ワールド4-1</button><button id="m_b1">中ボス</button><button id="m_b2">大ボス</button><button id="m_1">クラシックモード</button><button id="m_2">しょぼんモード</button><button id="m_title">タイトルへ</button></div>
+    <div><button id="m_w11">ぼうけんモード</button><button id="m_w21">ワールド2-1</button><button id="m_w31">ワールド3-1</button><button id="m_w41">ワールド4-1</button><button id="m_b1">中ボス</button><button id="m_b2">大ボス</button><button id="m_1">クラシックモード</button><button id="m_2">しょぼん1</button><button id="m_s2">しょぼん2</button><button id="m_s3">しょぼん3</button><button id="m_s4">しょぼん4</button><button id="m_sb">しょぼん最終</button><button id="m_title">タイトルへ</button></div>
     <p class="note">変身を試す（遊んでいる途中で押すと、すぐその姿になります）</p>
     <div id="formbtns"></div>
   </div>
@@ -78,12 +78,12 @@ body{touch-action:manipulation}
 {
 const TILE=32, COLS=24, ROWS=15, W=COLS*TILE, H=ROWS*TILE;
 const cv=document.getElementById('game'); cv.width=W; cv.height=H;
-const ctx=cv.getContext('2d',{alpha:false,desynchronized:true})||cv.getContext('2d');
+let ctx=cv.getContext('2d',{alpha:false,desynchronized:true})||cv.getContext('2d');
 
 /* ---------- 操作感（固定） ---------- */
 const cfg=Object.freeze({walk:2.0,run:5.0,jump:12.0,grav:0.45});
 document.getElementById('restart').addEventListener('click',()=>{restartLevel();document.activeElement&&document.activeElement.blur();});
-for(const [id,m] of [['m_w11','w11'],['m_w21','w21'],['m_w31','w31'],['m_w41','w41'],['m_b1','boss1'],['m_b2','boss2'],['m_1',1],['m_2',2]]) document.getElementById(id).addEventListener('click',()=>{newGame(m);document.activeElement&&document.activeElement.blur();});
+for(const [id,m] of [['m_w11','w11'],['m_w21','w21'],['m_w31','w31'],['m_w41','w41'],['m_b1','boss1'],['m_b2','boss2'],['m_1',1],['m_2',2],['m_s2','s2'],['m_s3','s3'],['m_s4','s4'],['m_sb','sboss']]) document.getElementById(id).addEventListener('click',()=>{newGame(m);document.activeElement&&document.activeElement.blur();});
 document.getElementById('formbtns').innerHTML=[['normal','もとに戻す'],['fire','激辛'],['rock','カチコチ'],['liquid','ゲリラ'],['corn','コーン'],['bubble','バブル'],['smell','ニオイ']].map(([k,n])=>`<button data-form="${k}">${n}</button>`).join('');
 document.getElementById('formbtns').addEventListener('click',ev=>{const b=ev.target.closest('button'); if(!b||state!=='play') return; setForm(b.dataset.form); b.blur();});
 document.getElementById('m_title').addEventListener('click',()=>{toTitle();document.activeElement&&document.activeElement.blur();});
@@ -126,12 +126,12 @@ const blocks=(x,y,n)=>{for(let i=0;i<n;i++) set(x+i,y,BLOCK);};
 const pipe=(x,h)=>{for(let y=13-h;y<13;y++){set(x,y,PIPE);set(x+1,y,PIPE);}};
 const stairs=(x,n,up)=>{for(let i=0;i<n;i++){const h=up?i+1:n-i;for(let k=0;k<h;k++) set(x+i,12-k,BLOCK);}};
 
-const QB=4, USED=5, HIDDEN=6, FALL=7, QBT=8, BRICK=9, QBI=10, SOAP=11, PB=12;
+const QB=4, USED=5, HIDDEN=6, FALL=7, QBT=8, BRICK=9, QBI=10, SOAP=11, PB=12, QBD=13;
 const PAPERS=[[8,11],[9,11],[10,11],[11,11],[18,9],[19,9],[21,9],[22,9],[20,6],[38,10],[39,9],[40,10],[47,9],[57,9],[64,10],[65,10],
   [73,6],[74,6],[75,6],[89,6],[91,6],[92,6],[110,8],[111,8],[128,6],[130,6],[148,10],[149,9],[150,10],[175,11],[176,11],[177,11],[178,11],[179,11]];
 let items=[], pops=[], floats=[], enemies=[], score=0, papers=0, lives=3, timeLeft=300, timeTick=0, checkpoint=false, state='intro', stateT=100;
 const LIVES0=3, TIME0=300, ONEUP=50;
-const KIND={slider:{w:24,h:20,speed:2.4},brushK:{w:20,h:30,speed:0.7},plunger:{w:22,h:34,speed:0},sponge:{w:26,h:22,speed:0.8},roach:{w:26,h:14,speed:0.9},brush:{w:16,h:30,speed:0.6},fly:{w:22,h:16,speed:0},rat:{w:26,h:16,speed:0}};
+const KIND={mimic:{w:22,h:28,speed:0},slider:{w:24,h:20,speed:2.4},brushK:{w:20,h:30,speed:0.7},plunger:{w:22,h:34,speed:0},sponge:{w:26,h:22,speed:0.8},roach:{w:26,h:14,speed:0.9},brush:{w:16,h:30,speed:0.6},fly:{w:22,h:16,speed:0},rat:{w:26,h:16,speed:0}};
 const mkE=(kind,tx,row,opt={})=>{const k=KIND[kind];const y=kind==='fly'?row*TILE:row*TILE-k.h;
   const e={kind,x:tx*TILE+4,y,ox:tx*TILE+4,oy:y,w:k.w,h:k.h,speed:k.speed,vx:0,vy:0,dir:-1,t:(tx*37)%100,active:false,dead:false,deadT:0,flip:false,onGround:false,...opt};
   if(e.hang) e.y=-60; if(kind==='rat'){e.lurk=true;e.y=H+30;}
@@ -146,7 +146,7 @@ let gasT=0, gims=[], boss=null, shake=0;
 let powerups=[], bits=[], titleSel=0, fireballs=[], jets=[], fireQueued=false;
 let stage=1, deaths=0, traps=[], crumbles=[], debris=[];
 const crumbCols=new Set();
-const isW=()=>!!(STAGES[stage]&&STAGES[stage].adv), TH=()=>(STAGES[stage]&&STAGES[stage].theme)||'toilet';
+const isS=()=>!!(STAGES[stage]&&STAGES[stage].shobon), isW=()=>!!(STAGES[stage]&&STAGES[stage].adv), TH=()=>(STAGES[stage]&&STAGES[stage].theme)||'toilet';
 const STAGES={
   w11:{gims:[{t:'sucker',x:59},{t:'spring',x:97}],qitems:{'15,10':'curry','48,10':'cheese','109,6':'corn','148,9':'bubble'},adv:true,theme:'sky',next:'w21',name:'ワールド 1-1　草原と便器の丘',world:'1-1',goal:177,cp:100,pole:172,
     papers:[[6,11],[7,11],[8,11],[22,9],[23,9],[29,11],[30,11],[37,10],[38,9],[39,9],[40,10],[47,5],[48,5],[49,5],[52,11],[53,11],
@@ -282,7 +282,7 @@ const STAGES={
     stairs(160,8,true); for(let k=0;k<8;k++) set(168,12-k,BLOCK);
     set(14,10,QB); set(22,10,QB); set(20,7,QB); set(90,7,QB); set(129,7,QB);
   }},
-  2:{name:'しょぼんモード',goal:186,cp:70,
+  2:{shobon:true,theme:'pink',sname:'しょぼん1',next:'s2',name:'しょぼん1　ピンクの公衆トイレ',goal:186,cp:70,
     papers:[[10,11],[11,11],[12,11],[24,10],[25,10],[33,11],[34,11],[44,8],[45,8],[47,8],[48,8],[58,11],[59,11],[66,10],[67,10],
       [82,11],[83,11],[89,8],[90,8],[91,8],[92,8],[105,11],[106,11],[126,11],[127,11],[128,11],[140,11],[141,11],[178,11],[179,11]],
     fakes:[[14,11],[101,11],[143,11]],
@@ -305,8 +305,61 @@ const STAGES={
       blocks(126,10,3); set(127,10,QB);
       pit(160,162);
       stairs(168,6,true); for(let k=0;k<6;k++) set(174,12-k,BLOCK);
-    }}
+    }},
+  s2:{shobon:true,theme:'jungle',sname:'しょぼん2',next:'s3',name:'しょぼん2　森の仮設トイレ',goal:150,run:[150,166],cp:90,end:180,
+    warps:[{fx:44,fh:2,trap:true,tx:60}],
+    gims:[{t:'fan',x:75,rev:true,row:5}],
+    papers:[[5,11],[6,11],[12,11],[13,11],[28,11],[29,11],[45,9],[46,9],[49,11],[51,11],[53,11],[66,11],[67,11],[75,9],[76,9],[88,11],[100,11],[101,11],[110,8],[124,11],[125,11],[144,11],[145,11]],
+    fakes:[[34,11]],
+    enemies:[['roach',20,13],['sponge',36,13,{grow:true}],['fly',50,9],['mimic',70,13],['roach',95,13],['roach',106,13],['fly',120,8],['brush',140,13,{hang:true}],['roach',135,13]],
+    traps:()=>[{type:'crusher',tx:30},{type:'fakepole',tx:84},{type:'crusher',tx:98},{type:'crusher',tx:102},{type:'geyser',tx:116,h:2,t:0,on:false},{type:'fakeclear',x:128*TILE},{type:'crusher',tx:160}],
+    build(){ ground(0,179); set(8,10,QBD); set(11,10,QB);
+      for(let x=15;x<=18;x++){set(x,13,FALL);set(x,14,FALL);}
+      pit(22,24); set(23,7,HIDDEN);
+      pipe(44,2); pit(48,54); for(let x=48;x<=54;x++) set(x,13,PB);
+      pit(59,62); pit(74,77);
+      for(let x=82;x<=86;x++){set(x,13,FALL);set(x,14,FALL);}
+      set(108,10,QBD); set(110,10,QB); set(112,9,HIDDEN);
+      pipe(116,2); }},
+  s3:{shobon:true,theme:'space',grav:0.7,sname:'しょぼん3',next:'s4',name:'しょぼん3　宇宙ステーションのトイレ',goal:150,run:[150,170],cp:92,end:180,
+    warps:[{fx:46,fh:3,trap:true,tx:53}],
+    gims:[{t:'fan',x:71,rev:true,row:4},{t:'fan',x:115,rev:true,row:4}],
+    papers:[[4,11],[5,11],[13,9],[18,11],[19,11],[29,11],[44,11],[56,11],[57,11],[66,11],[72,7],[73,7],[80,10],[82,10],[90,11],[91,11],[104,11],[112,11],[120,11],[126,11],[136,11],[146,11],[147,11]],
+    fakes:[[34,11],[140,11]],
+    enemies:[['sponge',30,13,{grow:true}],['sponge',33,13,{grow:true}],['mimic',60,13],['mimic',64,13],['fly',80,9],['roach',96,13],['brush',122,13,{hang:true}],['brush',124,13,{hang:true}],['fly',145,8],['mimic',158,13]],
+    traps:()=>[{type:'crusher',tx:20},{type:'crusher',tx:23},{type:'crusher',tx:26},{type:'fakepole',tx:40},{type:'crusher',tx:81},{type:'fakeclear',x:108*TILE},{type:'fakepole',tx:130},{type:'geyser',tx:138,h:3,t:0,on:false},{type:'crusher',tx:165}],
+    build(){ ground(0,179); set(6,10,QB); set(7,10,QBD); set(8,10,QB);
+      pit(12,15); set(14,8,HIDDEN);
+      for(let x=38;x<=42;x++){set(x,13,FALL);set(x,14,FALL);}
+      pipe(46,3); pit(52,55); pit(70,74);
+      pit(78,84); for(let x=78;x<=84;x++) set(x,13,PB);
+      set(98,10,QBD); blocks(99,10,1); set(100,10,QBT);
+      pit(114,117);
+      for(let x=128;x<=132;x++){set(x,13,FALL);set(x,14,FALL);}
+      pipe(138,3); }},
+  s4:{shobon:true,theme:'hell',sname:'しょぼん4',next:'sboss',name:'しょぼん4　地獄のトイレ',goal:160,run:[160,176],cp:95,end:185,
+    warps:[{fx:51,fh:2,trap:true,tx:59}],
+    gims:[{t:'fan',x:81,rev:true,row:5}],
+    papers:[[3,11],[4,11],[16,11],[17,11],[29,11],[30,11],[42,10],[45,10],[54,11],[63,11],[72,11],[86,11],[87,11],[96,11],[110,8],[114,8],[124,11],[132,11],[148,11],[156,11],[157,11]],
+    fakes:[[22,11],[90,11]],
+    enemies:[['rat',25,0],['sponge',31,13,{grow:true}],['mimic',35,13],['fly',43,9],['rat',59,0],['roach',103,13],['brush',118,13,{hang:true}],['brush',120,13,{hang:true}],['roach',130,13],['fly',135,8],['rat',143,0],['mimic',150,13],['sponge',154,13,{grow:true}]],
+    traps:()=>[{type:'crusher',tx:18},{type:'crusher',tx:20},{type:'crusher',tx:44},{type:'fakepole',tx:66},{type:'fakecp',x:74*TILE},{type:'geyser',tx:100,h:2,t:0,on:false},{type:'geyser',tx:106,h:3,t:0,on:false},{type:'fakeclear',x:126*TILE},{type:'faketoilet',x:136*TILE,closed:false},{type:'crusher',tx:170},{type:'crusher',tx:174}],
+    build(){ ground(0,184); set(5,10,QBD); set(6,10,QBD); set(7,10,QB);
+      for(let x=10;x<=14;x++){set(x,13,FALL);set(x,14,FALL);}
+      pit(24,27); set(25,8,HIDDEN);
+      pit(40,47); for(let x=40;x<=47;x++) set(x,13,PB);
+      pipe(51,2); pit(58,61);
+      for(let x=64;x<=68;x++){set(x,13,FALL);set(x,14,FALL);}
+      pit(80,83); pipe(100,2); pipe(106,3);
+      blocks(111,10,1); set(112,10,QBT); blocks(113,10,1);
+      pit(142,145); set(143,7,HIDDEN); }},
+  sboss:{shobon:true,theme:'gold',sname:'しょぼん最終',name:'しょぼん最終　大王の間…？',goal:999,cp:999,end:35,
+    boss:{kind:'king',x:22,arena:[10,35],lock:12,lever:32,fake:true},
+    papers:[[3,11],[4,11],[8,11]],enemies:[],
+    build(){ ground(0,34); for(let x=0;x<=34;x++) set(x,0,BLOCK); set(5,10,QBD); set(7,10,QB);
+      for(let x=31;x<=33;x++){ set(x,11,BLOCK); set(x,12,BLOCK); } for(let y=1;y<=12;y++) set(34,y,BLOCK); }}
 };
+const SHOBON=[2,'s2','s3','s4','sboss']; let shobonSel=0, deathsBy={}, fakeT=0, toiletRun=false, jumpEvt=-1;
 function buildLevel(){
   const S=STAGES[stage];
   for(const r of map) r.fill(EMPTY);
@@ -315,7 +368,7 @@ function buildLevel(){
   for(const [x,y] of (S.fakes||[])) items.push({x:x*TILE+6,y:y*TILE+4,w:20,h:24,got:false,fake:true});
   pops=[]; floats=[]; debris=[]; crumbles=[]; crumbCols.clear(); powerups=[]; bits=[]; fireballs=[]; warps=S.warps||[]; warp=null; pbT=new Map(); camL=0; camR=(S.end||LW)*TILE; jets=(S.jets||[]).map((x,i)=>({x:x*TILE,t:i*70,on:false})); boss=S.boss?mkBoss(S.boss):null; gims=(S.gims||[]).map(g=>({...g,k:g.t,comp:0,cool:0,lvl:H,rising:false,t2:0}));
   enemies=S.enemies.map(a=>mkE(...a));
-  traps=S.traps?S.traps():[];
+  traps=(S.traps?S.traps():[]).map(t=>t.type==='crusher'?{...t,x:t.tx*TILE,y:TILE,y0:TILE,vy:0,st:'wait',t:0}:t.type==='fakepole'?{...t,x:t.tx*TILE,ang:0,fallen:false}:t); fakeT=0; toiletRun=false;
   GOAL_X=S.goal*TILE; CP={x:S.cp*TILE,y:13*TILE-28}; POLE_X=(S.pole||0)*TILE;
 }
 let POLE_X=0, GOAL_X=182*TILE, CP={x:103*TILE,y:13*TILE-28};
@@ -336,7 +389,7 @@ addEventListener('keydown',e=>{
   if(state==='title'){
     if(e.code==='ArrowUp'||e.code==='KeyW') titleSel=(titleSel+MODES.length-1)%MODES.length;
     else if(e.code==='ArrowDown'||e.code==='KeyS') titleSel=(titleSel+1)%MODES.length;
-    else if((e.code==='ArrowLeft'||e.code==='ArrowRight'||e.code==='KeyA'||e.code==='KeyD')&&MODES[titleSel].id==='select') worldSel=(worldSel+((e.code==='ArrowLeft'||e.code==='KeyA')?WORLDS.length-1:1))%WORLDS.length;
+    else if(e.code==='ArrowLeft'||e.code==='ArrowRight'||e.code==='KeyA'||e.code==='KeyD') titleLR((e.code==='ArrowLeft'||e.code==='KeyA')?-1:1);
     else if((e.code==='Space'||e.code==='Enter'||e.code==='KeyZ')&&!e.repeat) startMode(titleSel);
     keys[e.code]=true; return;
   }
@@ -352,11 +405,11 @@ addEventListener('keyup',e=>{keys[e.code]=false;});
 addEventListener('blur',()=>{for(const k in keys) keys[k]=false;});
 cv.addEventListener('pointerdown',ev=>{ unlockAudio(); cv.focus({preventScroll:true});
   if(state==='title'){ const r=cv.getBoundingClientRect(), y=(ev.clientY-r.top)*H/r.height, x=(ev.clientX-r.left)*W/r.width;
-    MODES.forEach((m,i)=>{ const my=176+i*54; if(x>260&&x<680&&y>my-24&&y<my+24){ if(m.id==='select'&&titleSel===i){ worldSel=(worldSel+1)%WORLDS.length; } else if(titleSel===i) startMode(i); else titleSel=i; } }); } });
+    MODES.forEach((m,i)=>{ const my=176+i*54; if(x>260&&x<680&&y>my-24&&y<my+24){ if((m.id==='select'||m.id==='shobon')&&titleSel===i&&x>600){ titleLR(1); } else if((m.id==='select'||m.id==='shobon')&&titleSel===i&&x<340){ titleLR(-1); } else if(titleSel===i) startMode(i); else titleSel=i; } }); } });
 document.getElementById('snd').addEventListener('click',ev=>{ unlockAudio(); setMute(!muted); ev.currentTarget.blur(); });
 document.getElementById('tch').addEventListener('click',ev=>{ const t=document.getElementById('touch'); t.classList.toggle('on'); ev.currentTarget.textContent=t.classList.contains('on')?'スマホ用ボタンを隠す':'スマホ用ボタンを表示'; ev.currentTarget.blur(); });
 function pressKey(k){ unlockAudio();
-  if(state==='title'){ if(k==='ArrowDown') titleSel=(titleSel+1)%MODES.length; else if(k==='ArrowLeft'||k==='ArrowRight'){ if(MODES[titleSel].id==='select') worldSel=(worldSel+(k==='ArrowLeft'?WORLDS.length-1:1))%WORLDS.length; } else if(k==='Space'||k==='KeyX'||k==='KeyL') startMode(titleSel); return; }
+  if(state==='title'){ if(k==='ArrowDown') titleSel=(titleSel+1)%MODES.length; else if(k==='ArrowLeft'||k==='ArrowRight'){ titleLR(k==='ArrowLeft'?-1:1); } else if(k==='Space'||k==='KeyX'||k==='KeyL') startMode(titleSel); return; }
   if(P.stuck&&['Space','ArrowLeft','ArrowRight'].includes(k)){ P.mash++; P.sx=1.15; P.sy=0.9; }
   if(k==='Space') jumpQueued=true; if(k==='KeyL') fireQueued=true; keys[k]=true; }
 for(const b of document.querySelectorAll('#touch button')){ const k=b.dataset.k;
@@ -370,12 +423,13 @@ const P={big:false,form:'normal',hip:false,gasCD:0,inv:0,growT:0,x:0,y:0,w:22,h:
 let camX=0, prevCam=0, look=0, msg='', msgT=0, flash=0;
 const bumps=[];
 let goal=null, goalT=0;
-function startLife(){goal=null;goalT=0;buildLevel();respawn();timeLeft=TIME0;timeTick=0;state='intro';stateT=stage===2?50:110;}
-function newGame(st=1){stage=st;deaths=0;score=0;papers=0;lives=LIVES0;checkpoint=false;msg='';msgT=0;startLife();}
+function startLife(){goal=null;goalT=0;buildLevel();respawn();timeLeft=TIME0;timeTick=0;state='intro';stateT=isS()?50:110;}
+function newGame(st=1){stage=st;deaths=0;deathsBy={};score=0;papers=0;lives=LIVES0;checkpoint=false;msg='';msgT=0;startLife();}
 function restartLevel(){if(state!=='title') newGame(stage);}
 const WORLDS=['w11','w21','boss1','w31','w41','boss2']; let worldSel=1;
-function startMode(i){ const m=MODES[i]; newGame(m.id==='select'?WORLDS[worldSel]:m.id); sfx('item'); }
-const MODES=[{id:'w11',name:'ぼうけんモード',desc:'ワールド1-1から順番に'},{id:'select',name:'ワールドをえらぶ',desc:''},{id:1,name:'クラシックモード',desc:'最初に作ったステージ'},{id:2,name:'しょぼんモード',desc:'罠だらけ。死んで覚える'}];
+function startMode(i){ const m=MODES[i]; newGame(m.id==='select'?WORLDS[worldSel]:m.id==='shobon'?SHOBON[shobonSel]:m.id); sfx('item'); }
+function titleLR(dir){ const id=MODES[titleSel].id; if(id==='select') worldSel=(worldSel+dir+WORLDS.length)%WORLDS.length; else if(id==='shobon') shobonSel=(shobonSel+dir+SHOBON.length)%SHOBON.length; }
+const MODES=[{id:'w11',name:'ぼうけんモード',desc:'ワールド1-1から順番に'},{id:'select',name:'ワールドをえらぶ',desc:''},{id:1,name:'クラシックモード',desc:'最初に作ったステージ'},{id:'shobon',name:'しょぼんモード',desc:''}];
 function toTitle(){newGame('w11'); state='title';}
 const FORMS={fire:{name:'激辛ウンピー',item:'curry'},rock:{name:'カチコチウンピー',item:'cheese'},liquid:{name:'ゲリラウンピー',item:'milk'},corn:{name:'コーンウンピー',item:'corn'},bubble:{name:'バブルウンピー',item:'soap'},smell:{name:'ニオイウンピー',item:'kusaya'}};
 const ITEM2FORM={curry:'fire',cheese:'rock',milk:'liquid',corn:'corn',soap:'bubble',kusaya:'smell'};
@@ -393,7 +447,7 @@ function hurtPlayer(text){ if(P.dead||P.inv>0||state!=='play'||P.form==='rock') 
   if(P.form!=='normal'){ const b=P.form==='bubble'; setForm('normal'); P.inv=110; floats.push({x:P.x+P.w/2,y:P.y,t:40,text:b?'パチン！泡がはじけた':'いたっ！'}); }
   else if(P.big){ P.big=false; P.y+=14; P.h=28; P.growT=40; P.inv=110; floats.push({x:P.x+P.w/2,y:P.y,t:40,text:'いたっ！'}); }
   else killPlayer(text); }
-function loseLife(){if(stage===2){deaths++;startLife();return;} lives--; if(lives<=0){state='over';stateT=0;sfx('over');} else startLife();}
+function loseLife(){if(isS()){deaths++;deathsBy[stage]=(deathsBy[stage]||0)+1;startLife();return;} lives--; if(lives<=0){state='over';stateT=0;sfx('over');} else startLife();}
 function gotPaper(){papers++; sfx('gold'); if(papers%ONEUP===0){lives++; sfx('oneup');floats.push({x:P.x+P.w/2,y:P.y-8,t:70,text:'1UP!'});}}
 function respawn(){const sp=checkpoint?CP:START;Object.assign(P,{big:false,form:'normal',hip:false,gasCD:0,h:28,inv:0,growT:0,x:sp.x,y:sp.y,vx:0,vy:0,onGround:false,face:1,sx:1,sy:1,dead:false,deadT:0,stuck:false,mash:0,swim:false,spring:null});look=0;camX=Math.max(camL,Math.min(camR-W,P.x+P.w/2-W/2));P.px=P.x;P.py=P.y;prevCam=camX;}
 function killPlayer(text){ if(P.dead) return; sfx('die'); P.dead=true; P.deadT=0; P.vy=-9; P.vx=0; msg=text; msgT=110; }
@@ -426,6 +480,10 @@ function updateEnemies(held){
         else if(e.mode==='cup'){ e.mode='slide'; e.grace=14; sfx('kick'); e.dir=(P.x+P.w/2<e.x+e.w/2)?1:-1; score+=400; floats.push({x:e.x+10,y:e.y,t:40,text:'キック！'}); if(stomp){P.y=e.y-P.h; P.vy=-7;} }
         else { if(stomp){ e.mode='cup'; e.idle=0; P.y=e.y-P.h; P.vy=held?-cfg.jump*0.85:-7; } else if(e.grace<=0&&P.inv<=0) hurtPlayer('すべってきたブラシ立てに当たった！'); } }
       continue; }
+    if(e.kind==='mimic'){ e.t++; e.vx=-P.vx; moveX(e); if(jumpEvt===frame&&e.onGround) e.vy=-cfg.jump; e.vy=Math.min(e.vy+cfg.grav*(e.vy<0&&held?1:2.2)*(STAGES[stage].grav||1),12); moveY(e); e.dir=P.x<e.x?-1:1;
+      if(e.y>H+40){e.dead=true;e.deadT=99;continue;}
+      if(!P.dead&&hit(P,e)){ const pb=P.y+P.h-P.vy; if(P.vy>0&&pb<=e.y+8){ defeat(e,'stomp'); P.y=e.y-P.h; P.vy=held?-cfg.jump*0.85:-7; } else hurtPlayer('それはニセのウンピーだった！'); }
+      continue; }
     e.t++;
     if(e.kind==='rat'){ e.vy+=0.42; e.y+=e.vy; e.dir=e.vy<0?1:-1; if(e.y>H+30&&e.vy>0){e.lurk=true;e.cool=120;e.y=H+30;continue;} }
     else if(e.kind==='fly'&&e.chase){
@@ -442,7 +500,7 @@ function updateEnemies(held){
     }
     if(!P.dead&&hit(P,e)){
       const prevBottom=P.y+P.h-P.vy;
-      if(P.vy>0&&prevBottom<=e.y+8){ defeat(e,'stomp'); P.y=e.y-P.h; P.vy=held?-cfg.jump*0.85:-7; P.sx=0.8; P.sy=1.2; }
+      if(P.vy>0&&prevBottom<=e.y+8){ if(e.grow&&!e.big){ e.big=true; const bot=e.y+e.h; e.w*=2; e.h*=2; e.y=bot-e.h; e.x-=e.w/4; e.speed=1.5; msg='でかくなった！'; msgT=50; sfx('power'); } else defeat(e,'stomp'); P.y=e.y-P.h; P.vy=held?-cfg.jump*0.85:-7; P.sx=0.8; P.sy=1.2; }
       else if(P.inv<=0) hurtPlayer(e.falling?'ブラシが降ってきた！':e.ambush?'それはトイレットペーパーじゃなかった！':e.chase?'ハエの大群にたかられた！':e.kind==='rat'?'ドブネズミが飛び出してきた！':e.kind==='slider'?'石鹸スライダーにひかれた！':e.kind==='sponge'?'タワシーノにぶつかった！':e.kind==='fly'?(isW()?'コバエバズにぶつかった！':'ハエにたかられた！'):e.kind==='roach'?'ゴキブリにぶつかった！':'ブラシでこすられた！');
     }
   }
@@ -469,7 +527,8 @@ function moveY(o){
     for(let tx=l;tx<=r;tx++) if(solid(tx,ty)){o.y=(ty+1)*TILE;o.vy=0;
       const cx=Math.floor((o.x+o.w/2)/TILE); const bx=solid(cx,ty)?cx:tx;
       const bt=ty>=0?map[ty][bx]:0;
-      if(bt===BLOCK||bt===QB||bt===QBT||bt===USED||bt===BRICK||bt===QBI){ bumps.push({x:bx,y:ty,t:10}); if(o===P) sfx('bump'); }
+      if(bt===QBD&&o===P){ map[ty][bx]=USED; sfx('item'); powerups.push({kind:'skull',x:bx*TILE+5,y:ty*TILE,w:22,h:22,vx:0,vy:0,rise:24,dir:1}); }
+      if(bt===BLOCK||bt===QB||bt===QBT||bt===USED||bt===BRICK||bt===QBI||bt===QBD){ bumps.push({x:bx,y:ty,t:10}); if(o===P) sfx('bump'); }
       if(o===P&&bt===BRICK&&P.big){ map[ty][bx]=EMPTY; score+=100; sfx('brk'); floats.push({x:bx*TILE+16,y:ty*TILE,t:40,text:'+100'});
         for(const [dx,dy,vx,vy] of [[4,4,-2,-8],[18,4,2,-8],[4,18,-1.5,-5],[18,18,1.5,-5]]) bits.push({x:bx*TILE+dx,y:ty*TILE+dy,vx,vy,r:0}); }
       if(o===P&&bt===QBI){ map[ty][bx]=USED; sfx('item'); const qi=(STAGES[stage].qitems||{})[bx+','+ty]||'curry'; powerups.push({kind:P.big?qi:'banana',x:bx*TILE+5,y:ty*TILE,w:22,h:22,vx:0,vy:0,rise:24,dir:1}); }
@@ -488,7 +547,8 @@ function warpUpdate(){
   const w=warp.w; warp.t++;
   if(!warp.rise&&warp.t<=40){ P.y+=1.2; }
   else if(warp.t===41){ const S=STAGES[stage];
-    if(w.toRoom){ camL=S.room[0]*TILE; camR=S.room[1]*TILE; P.x=w.tx*TILE; P.y=2*TILE; P.vy=0; state='play'; msg='ボーナス部屋！'; msgT=60; }
+    if(w.trap){ P.x=w.tx*TILE; P.y=TILE; P.vy=0; state='play'; msg='ボーナス部屋…ではなかった'; msgT=80; }
+    else if(w.toRoom){ camL=S.room[0]*TILE; camR=S.room[1]*TILE; P.x=w.tx*TILE; P.y=2*TILE; P.vy=0; state='play'; msg='ボーナス部屋！'; msgT=60; }
     else { camL=0; camR=(S.end||LW)*TILE; P.x=w.tx*TILE+32-P.w/2; P.y=(13-w.th)*TILE; warp.rise=true; }
     camX=Math.max(camL,Math.min(camR-W,P.x+P.w/2-W/2)); prevCam=camX; P.px=P.x; P.py=P.y; }
   else if(warp.rise){ P.y-=1.2; const top=(13-w.th)*TILE; if(P.y+P.h<=top){ P.y=top-P.h; state='play'; } }
@@ -514,7 +574,8 @@ function updateFire(){
 }
 function mkBoss(d){
   if(d.kind==='robo') return {kind:'robo',x:d.x*TILE,y:13*TILE-80,w:64,h:80,vy:0,dir:-1,hp:3,max:3,inv:0,phase:'walk',pt:0,active:false,dead:false,deadT:0,d,name:'パイプロボ'};
-  return {kind:'king',x:d.x*TILE,y:13*TILE-112,w:96,h:112,vy:0,dir:-1,hp:12,max:12,inv:0,phase:'idle',pt:0,active:false,dead:false,deadT:0,mouth:0,shots:[],pd:1,lever:0,d,name:'ウォシュレット大王'};
+  const sc=d.real?1.6:1, hp=d.fake?3:d.real?16:12;
+  return {kind:'king',s:sc,x:d.x*TILE,y:13*TILE-112*sc,w:96*sc,h:112*sc,vy:0,dir:-1,hp,max:hp,inv:0,phase:'idle',pt:0,active:false,dead:false,deadT:0,mouth:0,shots:[],pd:1,lever:0,leverCD:d.real?150:0,onLever:true,d,name:d.fake?'ウォシュレット大王？':d.real?'しん・ウォシュレット大王':'ウォシュレット大王'};
 }
 function bossTakesShot(f){
   const b=boss; if(!b||!b.active||b.dead||b.phase==='flush'||!hit(f,b)) return false;
@@ -544,14 +605,14 @@ function updateBoss(held){
     return;
   }
   // ---- king ----
-  if(b.phase==='flush'){ b.ft++; if(b.ft>170){ const tb=timeLeft*50; score+=10000+tb; goal={label:'ウォシュレット大王を流した',bonus:10000,tb,nice:false}; state='clear'; stateT=0; sfx('clear'); } return; }
+  if(b.phase==='flush'){ b.ft++; if(b.ft>170&&b.d.fake){ boss=mkBoss({...b.d,fake:false,real:true,x:20}); boss.active=true; msg='…本物の大王があらわれた！'; msgT=150; shake=40; sfx('thud'); return; } if(b.ft>170){ const tb=timeLeft*50; score+=10000+tb; goal={label:'ウォシュレット大王を流した',bonus:10000,tb,nice:false}; state='clear'; stateT=0; sfx('clear'); } return; }
   b.pt++; if(b.inv>0) b.inv--;
   b.dir=P.x+P.w/2<b.x+b.w/2?-1:1;
   const hL=(b.d.x-4)*TILE, hR=(b.d.x+4)*TILE;
   b.x+=b.pd*0.6; if(b.x<hL) b.pd=1; if(b.x+b.w>hR) b.pd=-1;
   if(b.pt%160===0&&b.y+b.h>=gy){ b.vy=-11.5; }
   b.vy+=0.4; b.y+=b.vy; if(b.y+b.h>=gy){ if(b.vy>6){ shake=10; } b.y=gy-b.h; b.vy=0; }
-  if(b.pt%110===55){ for(let i=0;i<3;i++) b.shots.push({x:b.x+b.w/2+b.dir*44,y:b.y+52,vx:b.dir*(2.6+i*0.9),vy:-3-i*1.1,w:12,h:12}); }
+  if(b.pt%(b.s>1?75:110)===40){ for(let i=0;i<(b.s>1?4:3);i++) b.shots.push({x:b.x+b.w/2+b.dir*44*b.s,y:b.y+52*b.s,vx:b.dir*(2.6+i*0.9),vy:-3-i*1.1,w:12,h:12}); }
   for(let i=b.shots.length-1;i>=0;i--){ const sh=b.shots[i]; sh.vy+=0.16; sh.x+=sh.vx; sh.y+=sh.vy; if(sh.y>gy||sh.x<L-40||sh.x>R+40){b.shots.splice(i,1);continue;} if(!P.dead&&hit(P,sh)){ hurtPlayer('高圧水鉄砲をくらった！'); b.shots.splice(i,1);} }
   const front=b.dir>0?b.x+b.w:b.x, near=Math.abs((P.x+P.w/2)-front)<90&&P.y+P.h>b.y+30;
   b.mouth=near?Math.min(1,b.mouth+0.12):Math.max(0,b.mouth-0.06);
@@ -559,7 +620,8 @@ function updateBoss(held){
     if(P.vy>0&&pb<=b.y+16){ P.y=b.y-P.h; P.vy=held?-11:-9; if(b.inv<=0){ b.hp--; b.inv=50; sfx('bosshit'); score+=500; floats.push({x:b.x+b.w/2,y:b.y-10,t:40,text:'ヒット！'}); if(b.hp<=0) flushKing(); } }
     else hurtPlayer(b.mouth>0.5?'ウォシュレット大王にかまれた！':'ウォシュレット大王にぶつかった！'); }
   const lx=b.d.lever*TILE, ltop=11*TILE;
-  if(!P.dead&&P.vy>=0&&P.x+P.w>lx+2&&P.x<lx+30&&P.y+P.h>=ltop-34&&P.y+P.h<=ltop+2){ b.lever=1; floats.push({x:lx+16,y:ltop-60,t:80,text:'流すレバー（大）！'}); flushKing(); }
+  if(b.leverCD>0) b.leverCD--; const onL=!P.dead&&P.vy>=0&&P.x+P.w>lx+2&&P.x<lx+30&&P.y+P.h>=ltop-34&&P.y+P.h<=ltop+2, enter=onL&&!b.onLever; b.onLever=onL;
+  if(enter&&b.leverCD<=0){ b.lever=1; floats.push({x:lx+16,y:ltop-60,t:80,text:'流すレバー（大）！'}); flushKing(); }
 }
 function inWater(o){ for(const g of gims) if(g.k==='water'&&o.x+o.w/2>=g.x0*TILE&&o.x+o.w/2<=g.x1*TILE&&o.y+o.h*0.5>g.lvl) return true; return false; }
 function updateGims(prevB,held){
@@ -573,6 +635,7 @@ function updateGims(prevB,held){
     else if(g.k==='sucker'){ if(g.cool>0) g.cool--;
       if(!P.stuck&&g.cool<=0&&P.onGround&&P.form!=='rock'&&P.x+P.w/2>gx+4&&P.x+P.w/2<gx+28&&Math.abs(P.y+P.h-gy)<1){ P.stuck=true; P.mash=0; g.on=true; sfx('stuck'); msg='ズボッ！ 連打で抜け出せ！'; msgT=60; }
       if(P.stuck&&g.on){ P.vx=0; P.x=Math.max(gx+4-P.w/2,Math.min(gx+28-P.w/2,P.x)); if(P.mash>=8){ sfx('pop'); P.stuck=false; g.on=false; g.cool=90; P.vy=-8; P.onGround=false; floats.push({x:P.x+P.w/2,y:P.y,t:40,text:'スポン！'}); } } }
+    else if(g.k==='fan'&&g.rev){ g.t2++; g.on=g.t2%210<130; if(g.on&&P.x+P.w/2>gx&&P.x+P.w/2<gx+64&&P.y+P.h>g.row*TILE+20&&P.y<gy){ P.vy=Math.min(P.vy+1.3,10); } }
     else if(g.k==='fan'){ if(P.x+P.w/2>gx&&P.x+P.w/2<gx+64&&P.y+P.h>gy-7*TILE&&P.y+P.h<=gy+2){ P.vy=Math.max(P.vy-1.1,-5.5); P.onGround=false; } }
     else if(g.k==='water'){ if(!g.rising&&P.x>g.trig*TILE){ g.rising=true; msg='パイプが詰まった！ 水があふれる！'; sfx('splash'); msgT=90; }
       if(g.rising&&g.lvl>7*TILE) g.lvl=Math.max(7*TILE,g.lvl-0.9); }
@@ -611,6 +674,17 @@ function updateTraps(){
         if(tr.t>130) tr.on=false; }
     }else if(tr.type==='fakecp'){
       if(!P.dead&&P.x+P.w>tr.x+6&&P.x<tr.x+28&&P.y+P.h>13*TILE-88){tr.sucked=true; killPlayer('ニセのラバーカップに吸いつかれた！');}
+    }else if(tr.type==='crusher'){ const cx=P.x+P.w/2;
+      if(tr.st==='wait'){ if(!P.dead&&cx>tr.x-10&&cx<tr.x+74&&P.y>tr.y) { tr.st='fall'; tr.vy=2; } }
+      else if(tr.st==='fall'){ tr.vy+=0.9; tr.y+=tr.vy; if(tr.y+64>=13*TILE){ tr.y=13*TILE-64; tr.st='ground'; tr.t=0; shake=8; sfx('thud'); }
+        if(!P.dead&&hit(P,{x:tr.x+2,y:tr.y,w:60,h:64})) killPlayer('天井が落ちてきた！'); }
+      else if(tr.st==='ground'){ if(++tr.t>70) tr.st='rise'; }
+      else { tr.y-=1.5; if(tr.y<=tr.y0){ tr.y=tr.y0; tr.st='wait'; } }
+    }else if(tr.type==='fakepole'){ const pc=tr.x+16;
+      if(!tr.fallen&&!P.dead&&P.x+P.w>=pc-3&&P.x<=pc+3&&P.y+P.h<=13*TILE){ tr.fallen=true; triggerCrumble(Math.floor(tr.x/TILE)); msg='それはニセの流すレバー！'; msgT=80; sfx('pole'); P.vx=0; }
+      if(tr.fallen) tr.ang=Math.min(1.5,tr.ang+0.05);
+    }else if(tr.type==='fakeclear'){
+      if(!tr.done&&!P.dead&&P.x+P.w>tr.x+10&&P.x<tr.x+70&&P.y+P.h>13*TILE-56){ tr.done=true; fakeT=140; sfx('clear'); P.vx=0; P.vy=0; }
     }else if(tr.type==='faketoilet'){
       if(!tr.closed&&!P.dead&&P.x+P.w>tr.x+10&&P.x<tr.x+70&&P.y+P.h>13*TILE-56){tr.closed=true; killPlayer('このトイレは故障中でした');}
     }
@@ -662,6 +736,8 @@ function update(){
     for(let i=floats.length-1;i>=0;i--){floats[i].y-=0.8;if(--floats[i].t<=0)floats.splice(i,1);}
     if(msgT>0) msgT--; return;
   }
+  if(fakeT>0){ fakeT--; if(fakeT===0){ killPlayer('よろこぶのはまだ早い！'); } return; }
+  { const S=STAGES[stage]; if(S.run&&GOAL_X<S.run[1]*TILE&&P.x>GOAL_X-230&&!P.dead){ GOAL_X=Math.min(S.run[1]*TILE,GOAL_X+2.4); toiletRun=true; } else toiletRun=false; }
   if(++timeTick>=24){timeTick=0; if(--timeLeft<=0){timeLeft=0; killPlayer('時間切れ！');}}
   if(!checkpoint&&P.x>CP.x){checkpoint=true; msg='中間ポイント！ 次はここから'; msgT=100;}
   const left=keys.ArrowLeft||keys.KeyA, right=keys.ArrowRight||keys.KeyD;
@@ -679,10 +755,10 @@ function update(){
   if(P.swim&&jumpQueued&&!P.stuck){ P.vy=-4.6; jumpQueued=false; P.buf=0; sfx('pop'); }
   if(jumpQueued){P.buf=7;jumpQueued=false;}
   if(P.onGround) P.coyote=6;
-  if(P.buf>0&&P.coyote>0&&!P.stuck&&!P.spring&&!P.swim){P.vy=-cfg.jump;P.buf=0;P.coyote=0;P.onGround=false;P.sx=0.8;P.sy=1.25;sfx('jump');}
+  if(P.buf>0&&P.coyote>0&&!P.stuck&&!P.spring&&!P.swim){P.vy=-cfg.jump;P.buf=0;P.coyote=0;P.onGround=false;P.sx=0.8;P.sy=1.25;sfx('jump');jumpEvt=frame;}
   P.buf=Math.max(0,P.buf-1); P.coyote=Math.max(0,P.coyote-1);
 
-  const g=(P.vy<0&&held)?cfg.grav:cfg.grav*2.2;
+  const g=((P.vy<0&&held)?cfg.grav:cfg.grav*2.2)*(STAGES[stage].grav||1);
   if(P.swim){ P.vy=Math.min(P.vy+0.15,2.2); P.vx*=0.94; } else P.vy=Math.min(P.vy+g,P.hip?14:12);
   if(P.form==='bubble'&&held&&P.vy>1.2&&!P.onGround) P.vy=1.2;
   if(P.form==='rock'&&!P.onGround&&!P.hip&&(keys.ArrowDown||keys.KeyS)){ P.hip=true; P.vy=10; P.vx=0; }
@@ -701,9 +777,9 @@ function update(){
   if(P.inv>0) P.inv--; if(P.growT>0) P.growT--;
   updateTraps();
   for(let i=powerups.length-1;i>=0;i--){const u=powerups[i];
-    if(u.rise>0){u.y-=1;u.rise--;} else if(u.kind!=='banana'){u.vy=Math.min(u.vy+0.5,10); moveY(u);} else {u.vx=u.dir*1.3; moveX(u); if(u.vx===0) u.dir*=-1; u.vy=Math.min(u.vy+0.5,10); moveY(u);}
+    if(u.rise>0){u.y-=1;u.rise--;} else if(u.kind==='skull'){ const dx=P.x+P.w/2-(u.x+11); if(Math.abs(dx)>40&&u.onGround) u.dir=dx<0?-1:1; u.vx=u.dir*1.8; moveX(u); u.vy=Math.min(u.vy+0.5,10); moveY(u); } else if(u.kind!=='banana'){u.vy=Math.min(u.vy+0.5,10); moveY(u);} else {u.vx=u.dir*1.3; moveX(u); if(u.vx===0) u.dir*=-1; u.vy=Math.min(u.vy+0.5,10); moveY(u);}
     if(u.y>H+40){powerups.splice(i,1);continue;}
-    if(u.rise<=0&&hit(P,u)){ getItem(u.kind); powerups.splice(i,1);} }
+    if(u.rise<=0&&hit(P,u)){ if(u.kind==='skull'){ killPlayer('それはドクロ芳香剤だった！'); } else getItem(u.kind); powerups.splice(i,1);} }
   updateFire(); updateJets(); updateGims(prevB,held);
   for(let i=bits.length-1;i>=0;i--){const b=bits[i]; b.vy+=0.5; b.x+=b.vx; b.y+=b.vy; b.r+=0.2; if(b.y>H+20) bits.splice(i,1);}
   if(P.onGround&&Math.abs(P.vx)>0.3) P.walkT+=Math.abs(P.vx)*0.12;
@@ -815,6 +891,22 @@ function drawTown(){
     ctx.fillRect(x+80,420-hh-40,26,40);
     ctx.fillStyle='rgba(255,214,120,.85)'; ctx.fillRect(x+36,440-hh,14,14); ctx.fillRect(x+70,440-hh,14,14); }
 }
+function drawShobonBG(t){
+  const g=ctx.createLinearGradient(0,0,0,H), C={pink:['#ffc4dd','#fff0f7'],jungle:['#9fd27a','#e3f3c4'],space:['#05030f','#141a3a'],hell:['#1a0202','#7a1a08'],gold:['#4a3206','#c9982a']}[t];
+  g.addColorStop(0,C[0]); g.addColorStop(1,C[1]); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  if(t==='pink'){ const o=camX*0.3; for(let y=20;y<420;y+=48) for(let x=-(o%60)-60;x<W;x+=60){ const hx=x+((y/48)%2)*30, hy=y; ctx.fillStyle='rgba(255,140,190,.35)';
+      ctx.beginPath(); ctx.moveTo(hx,hy+6); ctx.bezierCurveTo(hx-10,hy-2,hx-6,hy-10,hx,hy-4); ctx.bezierCurveTo(hx+6,hy-10,hx+10,hy-2,hx,hy+6); ctx.fill(); }
+    const d=camX*0.5; for(let i=Math.floor(d/240)-1;i<Math.floor((d+W)/240)+2;i++){ const x=i*240-d+40; ctx.fillStyle='#f59bc4'; ctx.fillRect(x,150,100,270); ctx.fillStyle='#ffb8d6'; ctx.fillRect(x+8,158,84,254); ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(x+50,200,14,0,7); ctx.fill(); ctx.fillStyle='#f06292'; ctx.font='800 14px sans-serif'; ctx.textAlign='center'; ctx.fillText('♥',x+50,205); } }
+  else if(t==='jungle'){ const o=camX*0.25; for(let i=Math.floor(o/160)-1;i<Math.floor((o+W)/160)+2;i++){ const x=i*160-o; ctx.fillStyle='#5b3e22'; ctx.fillRect(x+70,200,20,220); ctx.fillStyle='#2f7a2a'; ctx.beginPath(); ctx.arc(x+80,190,60+hash(i,2)*20,0,7); ctx.fill(); ctx.fillStyle='#3f9a38'; ctx.beginPath(); ctx.arc(x+60,170,34,0,7); ctx.fill(); }
+    const b=camX*0.5; for(let i=Math.floor(b/300)-1;i<Math.floor((b+W)/300)+2;i++){ const x=i*300-b+120; ctx.fillStyle='#2f7fd1'; ctx.fillRect(x,290,60,130); ctx.fillStyle='#5aa0e6'; ctx.fillRect(x,282,60,12); ctx.fillStyle='#fff'; ctx.font='800 16px sans-serif'; ctx.textAlign='center'; ctx.fillText('WC',x+30,330); ctx.fillStyle='#1c5ea3'; ctx.fillRect(x+44,350,6,14); } }
+  else if(t==='space'){ for(let i=0;i<90;i++){ const x=((hash(i,1)*W*3-camX*0.1)%W+W)%W, y=hash(i,2)*H*0.85; ctx.fillStyle=`rgba(255,255,255,${0.4+0.6*Math.abs(Math.sin(frame*0.03+i))})`; ctx.fillRect(x,y,2,2); }
+    const px=560-camX*0.05; ctx.fillStyle='#c46a3a'; ctx.beginPath(); ctx.arc(px,120,46,0,7); ctx.fill(); ctx.strokeStyle='#e8b08a'; ctx.lineWidth=4; ctx.beginPath(); ctx.ellipse(px,120,76,14,-0.3,0,7); ctx.stroke();
+    const s=camX*0.5; for(let i=Math.floor(s/200)-1;i<Math.floor((s+W)/200)+2;i++){ const x=i*200-s; ctx.fillStyle='#2a3350'; ctx.fillRect(x,300,200,120); ctx.fillStyle='#7fd8ff'; ctx.beginPath(); ctx.arc(x+100,350,22,0,7); ctx.fill(); ctx.fillStyle='#2a3350'; ctx.beginPath(); ctx.arc(x+100,350,16,0,7); ctx.fill(); } }
+  else if(t==='hell'){ const o=camX*0.4; ctx.fillStyle='#2a0505'; for(let i=Math.floor(o/120)-1;i<Math.floor((o+W)/120)+2;i++){ const x=i*120-o; ctx.beginPath(); ctx.moveTo(x,420); ctx.lineTo(x+60,200+hash(i,3)*80); ctx.lineTo(x+120,420); ctx.fill(); }
+    for(let i=0;i<20;i++){ const x=(i*47-camX*0.6)%(W+40); const xx=(x+W+40)%(W+40)-20, h=30+Math.sin(frame*0.2+i)*12; ctx.fillStyle='rgba(255,120,30,.6)'; ctx.beginPath(); ctx.moveTo(xx-12,420); ctx.quadraticCurveTo(xx,420-h*2,xx+12,420); ctx.fill(); } }
+  else if(t==='gold'){ const o=camX*0.5; for(let i=Math.floor(o/180)-1;i<Math.floor((o+W)/180)+2;i++){ const x=i*180-o+60; ctx.fillStyle='#e8c55a'; ctx.fillRect(x,80,30,340); ctx.fillStyle='#fff1a8'; ctx.fillRect(x+4,80,6,340); ctx.fillStyle='#a8801f'; ctx.fillRect(x-6,70,42,14); }
+    for(let i=0;i<14;i++){ const x=(hash(i,7)*W+frame*0.3)%W, y=hash(i,8)*400; ctx.fillStyle=`rgba(255,250,200,${Math.abs(Math.sin(frame*0.05+i))})`; ctx.fillRect(x,y,3,3); } }
+}
 function drawCastle(){
   ctx.fillStyle=CAS; ctx.fillRect(0,0,W,H);
   const o=camX*0.4, S=40;
@@ -832,6 +924,7 @@ function drawBG(){
   if(TH()==='castle'){drawCastle();return;}
   if(TH()==='bath'){drawBath();return;}
   if(TH()==='town'){drawTown();return;}
+  if(['pink','jungle','space','hell','gold'].includes(TH())){drawShobonBG(TH());return;}
   ctx.fillStyle=BG_GRAD; ctx.fillRect(0,0,W,H);
   // 奥のタイル壁
   const o=camX*0.3, S=40;
@@ -852,7 +945,10 @@ function drawBG(){
   ctx.fillStyle='rgba(0,0,0,.08)'; ctx.fillRect(0,H*0.62,W,6);
 }
 
+const GP={pink:['#f9d3e3','#e59ab8','#ff7eb0','#ffb3d1'],jungle:['#8a6a43','#6b5032','#3f8f3a','#6fc05a'],space:['#5f6a7a','#3e4754','#7fd8ff','#c8f1ff'],hell:['#4a2020','#2a0f0f','#ff5a1f','#ffb02e'],gold:['#e8c55a','#a8801f','#fff1a8','#ffffff']};
 function drawGround(px,py,tx,ty){
+  if(GP[TH()]){ const c=GP[TH()]; ctx.fillStyle=c[0]; ctx.fillRect(px,py,TILE,TILE); ctx.strokeStyle=c[1]; ctx.lineWidth=2; ctx.strokeRect(px+1,py+1,TILE-2,TILE-2);
+    if(!solid(tx,ty-1)){ ctx.fillStyle=c[2]; ctx.fillRect(px,py,TILE,5); ctx.fillStyle=c[3]; ctx.fillRect(px,py,TILE,2); } return; }
   if(TH()==='bath'){ ctx.fillStyle='#8fd3e0'; ctx.fillRect(px,py,TILE,TILE); ctx.fillStyle='#a9e0ea'; ctx.fillRect(px+2,py+2,13,13); ctx.fillRect(px+17,py+17,13,13);
     ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.strokeRect(px+1,py+1,TILE-2,TILE-2); if(!solid(tx,ty-1)){ ctx.fillStyle='#fff'; ctx.fillRect(px,py,TILE,4); } return; }
   if(TH()==='town'){ ctx.fillStyle='#7a6a5c'; ctx.fillRect(px,py,TILE,TILE); ctx.fillStyle='#8f7e6d';
@@ -953,7 +1049,10 @@ function drawGold(cx,cy,sx){
   ctx.restore();
 }
 function drawItem(k,cx,by){
-  if(k==='banana') return drawBanana(cx,by); if(k==='curry') return drawCurry(cx,by);
+  if(k==='banana') return drawBanana(cx,by);
+  if(k==='skull'){ ctx.save(); ctx.translate(cx,by); ctx.fillStyle='#7b3fa0'; ctx.fillRect(-8,-18,16,18); ctx.fillStyle='#5a2a78'; ctx.fillRect(-4,-23,8,6);
+    ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(0,-11,5,0,7); ctx.fill(); ctx.fillRect(-3,-7,6,3); ctx.fillStyle='#111'; ctx.fillRect(-3,-13,2,2); ctx.fillRect(1,-13,2,2);
+    ctx.strokeStyle='rgba(170,90,220,.7)'; ctx.lineWidth=1.5; for(let i=-1;i<=1;i++){ctx.beginPath();ctx.moveTo(i*6,-24);ctx.quadraticCurveTo(i*6+3,-28-Math.sin(frame*0.15+i)*2,i*6,-33);ctx.stroke();} ctx.restore(); return; } if(k==='curry') return drawCurry(cx,by);
   ctx.save(); ctx.translate(cx,by);
   if(k==='cheese'){ ctx.fillStyle='#f2c94c'; ctx.beginPath(); ctx.moveTo(-12,-2); ctx.lineTo(12,-2); ctx.lineTo(12,-14); ctx.lineTo(-12,-6); ctx.closePath(); ctx.fill();
     ctx.fillStyle='#ffe28a'; ctx.beginPath(); ctx.moveTo(-12,-6); ctx.lineTo(12,-14); ctx.lineTo(8,-17); ctx.closePath(); ctx.fill();
@@ -990,7 +1089,7 @@ function drawBoss(b){
     if(b.phase==='warn'){ ctx.fillStyle='rgba(240,245,248,.8)'; ctx.beginPath(); ctx.arc(x+(b.dir>0?66:-2),y+38-((frame*2)%20),5,0,7); ctx.fill(); }
     ctx.globalAlpha=1; return; }
   // king
-  ctx.save(); ctx.translate(x+b.w/2,y+b.h);
+  ctx.save(); ctx.translate(x+b.w/2,y+b.h); if(b.s) ctx.scale(b.s,b.s);
   if(b.phase==='flush'){ const k=Math.min(1,b.ft/150);
     ctx.save(); ctx.scale(1,0.3); ctx.lineWidth=6; for(let i=0;i<3;i++){ ctx.strokeStyle=i%2?'#bfe6f5':'#2f86c8'; ctx.beginPath(); for(let a=0;a<14;a+=0.2){ const r=a*7, t=a+b.ft*0.25+i*2.1; ctx.lineTo(Math.cos(t)*r,Math.sin(t)*r-20); } ctx.stroke(); } ctx.restore();
     ctx.translate(0,-b.h/2); ctx.rotate(b.ft*0.12*k); ctx.scale(1-k,1-k); ctx.translate(0,b.h/2); }
@@ -1078,8 +1177,9 @@ function drawWater(){
   for(let tx=Math.floor(camX/TILE);tx<=Math.floor((camX+W)/TILE);tx++){
     if(tx<0||tx>=LW||(map[13][tx]!==EMPTY&&map[13][tx]!==PB)) continue;
     const px=tx*TILE-camX;
-    ctx.fillStyle=TH()==='sky'?'#2f86c8':TH()==='bath'?'#5fb7d6':TH()==='town'?'#23344f':TH()==='sewer'?'#24524a':'#3d5a1e'; ctx.fillRect(px,y0,TILE,H-y0);
-    ctx.fillStyle=TH()==='sky'?'#7cc6f0':TH()==='bath'?'#ffffff':TH()==='town'?'#4f6b94':TH()==='sewer'?'#3f8a76':'#5f8a2c';
+    const LQ={pink:['#c05a8a','#ff9ccf'],jungle:['#3d5a1e','#5f8a2c'],space:['#05050f','#2a2a6a'],hell:['#a8260e','#ffb02e'],gold:['#6a4a10','#c9a227']}[TH()];
+    ctx.fillStyle=LQ?LQ[0]:TH()==='sky'?'#2f86c8':TH()==='bath'?'#5fb7d6':TH()==='town'?'#23344f':TH()==='sewer'?'#24524a':'#3d5a1e'; ctx.fillRect(px,y0,TILE,H-y0);
+    ctx.fillStyle=LQ?LQ[1]:TH()==='sky'?'#7cc6f0':TH()==='bath'?'#ffffff':TH()==='town'?'#4f6b94':TH()==='sewer'?'#3f8a76':'#5f8a2c';
     for(let i=0;i<TILE;i+=4){const yy=y0+Math.sin((tx*TILE+i)*0.15+frame*0.08)*3;ctx.fillRect(px+i,yy,4,4);}
     if(hash(tx,frame>>5)>0.8){ctx.fillStyle='rgba(180,210,120,.7)';ctx.beginPath();ctx.arc(px+16,y0+14,3,0,7);ctx.fill();}
   }
@@ -1099,6 +1199,8 @@ function drawToilet(gx=GOAL_X,closed=false){
   const x=gx-camX, base=13*TILE;
   if(x<-120||x>W+120) return;
   ctx.fillStyle='rgba(0,0,0,.15)'; ctx.beginPath(); ctx.ellipse(x+40,base,50,6,0,0,7); ctx.fill();
+  if(gx===GOAL_X&&toiletRun){ const l=Math.sin(frame*0.6)*6; ctx.fillStyle='#e9d7b0'; ctx.fillRect(x+30+l,base-10,6,10); ctx.fillRect(x+50-l,base-10,6,10); ctx.fillStyle='#c7362b'; ctx.fillRect(x+27+l,base-4,12,4); ctx.fillRect(x+47-l,base-4,12,4);
+    ctx.fillStyle='#3a3128'; ctx.font='800 13px "M PLUS Rounded 1c",sans-serif'; ctx.textAlign='center'; ctx.fillText('にげろ〜！',x+40,base-140); }
   ctx.fillStyle='#f6f6f2'; ctx.strokeStyle='#9aa'; ctx.lineWidth=2;
   ctx.fillRect(x+44,base-110,36,70); ctx.strokeRect(x+44,base-110,36,70); // タンク
   const flushing=gx===GOAL_X&&state==='goal'&&goalT>=24;
@@ -1163,7 +1265,9 @@ function drawEnemy(e){
     }
   }else if(e.kind==='plunger'){
     ctx.fillStyle='#c42b22'; ctx.beginPath(); ctx.ellipse(0,-20,13,9,0,0,7); ctx.fill(); ctx.fillStyle='#a8743c'; ctx.fillRect(-3,-12,6,12);
+  }else if(e.kind==='mimic'){ drawUnpy(e.t*0.15);
   }else if(e.kind==='sponge'){
+    if(e.big) ctx.scale(2,2);
     const st=Math.sin(e.t*0.3)*2;
     ctx.fillStyle='#7a4e22'; ctx.fillRect(-9+st,-4,7,4); ctx.fillRect(3-st,-4,7,4);
     ctx.fillStyle='#f2d34a'; ctx.fillRect(-12,-20,24,16);
@@ -1254,6 +1358,15 @@ function drawUnpy(wt){
     ctx.fillStyle='#ffd43b'; ctx.beginPath(); ctx.ellipse(2,-33,5,3.5,0,0,7); ctx.fill(); ctx.beginPath(); ctx.arc(5,-37,2.8,0,7); ctx.fill();
     ctx.fillStyle='#f08c00'; ctx.beginPath(); ctx.moveTo(7.5,-37.5); ctx.lineTo(11,-36.5); ctx.lineTo(7.5,-35.5); ctx.fill(); ctx.fillStyle='#111'; ctx.beginPath(); ctx.arc(5.8,-38,0.8,0,7); ctx.fill(); }
 }
+const MOS=document.createElement('canvas'); MOS.width=MOS.height=96; const mctx=MOS.getContext('2d');
+const MOS2=document.createElement('canvas'); MOS2.width=MOS2.height=12; const m2=MOS2.getContext('2d');
+function drawHero(){
+  if(!isS()){ drawPlayer(); return; }
+  const real=ctx, sx=Math.round(P.x+P.w/2-camX), sy=Math.round(P.y+P.h);
+  mctx.clearRect(0,0,96,96); ctx=mctx; ctx.save(); ctx.translate(48-sx,84-sy); drawPlayer(); ctx.restore(); ctx=real;
+  m2.clearRect(0,0,12,12); m2.imageSmoothingEnabled=true; m2.drawImage(MOS,0,0,96,96,0,0,12,12);
+  ctx.save(); ctx.imageSmoothingEnabled=false; ctx.drawImage(MOS2,0,0,12,12,sx-48,sy-84,96,96); ctx.restore();
+}
 function drawPlayer(){
   const cx=P.x+P.w/2-camX, by=P.y+P.h;
   const bob=P.onGround&&Math.abs(P.vx)>0.3?Math.abs(Math.sin(P.walkT))*-3:0;
@@ -1272,16 +1385,26 @@ function draw(){
   drawToilet();
   drawCheckpoint();
   if(isW()) drawPole();
-  for(const tr of traps){ if(tr.type==='faketoilet') drawToilet(tr.x,tr.closed); else if(tr.type==='fakecp') drawCheckpoint(tr.x,false); }
+  for(const tr of traps){ if(tr.type==='faketoilet') drawToilet(tr.x,tr.closed); else if(tr.type==='fakeclear') drawToilet(tr.x,false); else if(tr.type==='fakecp') drawCheckpoint(tr.x,false);
+    else if(tr.type==='fakepole'){ const x=tr.x+16-camX, base=13*TILE; if(x>-200&&x<W+200){ ctx.save(); ctx.translate(x,base); ctx.rotate(tr.ang); ctx.fillStyle='#9aa7ad'; ctx.fillRect(-3,-288,6,288);
+      ctx.fillStyle='#f2c230'; ctx.beginPath(); ctx.arc(0,-292,7,0,7); ctx.fill(); for(let i=0;i<4;i++) for(let j=0;j<3;j++){ ctx.fillStyle=(i+j)%2?'#222':'#fff'; ctx.fillRect(-40+i*9,-280+j*9,9,9); }
+      ctx.fillStyle='#3a3128'; ctx.font='800 13px "M PLUS Rounded 1c",sans-serif'; ctx.textAlign='center'; ctx.fillText('GOAL',-20,-212); ctx.restore(); } }
+    else if(tr.type==='crusher'){ const x=tr.x-camX, y=tr.y; if(x>-80&&x<W+80){ ctx.strokeStyle='#666'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(x+32,0); ctx.lineTo(x+32,y); ctx.stroke();
+      ctx.fillStyle='#6d6d75'; ctx.fillRect(x,y,64,64); ctx.fillStyle='#8a8a93'; ctx.fillRect(x+4,y+4,56,8); ctx.fillStyle='#4e4e55'; ctx.fillRect(x,y+56,64,8);
+      for(const [a,b] of [[6,16],[52,16],[6,48],[52,48]]){ctx.fillStyle='#4e4e55';ctx.fillRect(x+a,y+b,6,6);}
+      ctx.fillStyle='#fff'; ctx.fillRect(x+16,y+22,12,10); ctx.fillRect(x+36,y+22,12,10); ctx.fillStyle='#111'; ctx.fillRect(x+21,y+25,5,6); ctx.fillRect(x+38,y+25,5,6);
+      ctx.strokeStyle='#111'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(x+14,y+18); ctx.lineTo(x+28,y+22); ctx.moveTo(x+50,y+18); ctx.lineTo(x+36,y+22); ctx.stroke();
+      ctx.fillStyle='#fff'; ctx.fillRect(x+18,y+40,28,8); ctx.strokeStyle='#111'; ctx.lineWidth=1.5; for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(x+18+i*7,y+40);ctx.lineTo(x+18+i*7,y+48);ctx.stroke();} } }
+  }
   for(const e of enemies) if(e.kind==='plunger'&&e.active&&!e.dead&&e.out>0) drawPlungerE(e);
-  if(state==='warp') drawPlayer();
+  if(state==='warp') drawHero();
   const t0=Math.max(0,Math.floor(camX/TILE)-1), t1=Math.min(LW-1,Math.floor((camX+W)/TILE)+1);
   for(let ty=0;ty<ROWS;ty++) for(let tx=t0;tx<=t1;tx++){
     const t=map[ty][tx]; if(!t||t===HIDDEN) continue;
     let px=Math.round(tx*TILE-camX), py=ty*TILE;
     if(t===FALL&&crumbCols.has(tx)) {px+=(frame%4<2?-2:2); py+=1;}
     const b=bumps.find(b=>b.x===tx&&b.y===ty); if(b) py-=Math.sin((10-b.t)/10*Math.PI)*8;
-    if(t===GROUND||t===FALL) drawGround(px,py,tx,ty); else if(t===BLOCK) (TH()==='castle'?drawCBlock(px,py):TH()==='sewer'?drawSBrick(px,py):isW()?drawStone(px,py):drawBlock(px,py,tx,ty)); else if(t===SOAP) drawSoap(px,py,tx); else if(t===PB) drawPB(px,py,tx,ty); else if(t===BRICK) drawCore(px,py); else if(t===QB||t===QBT||t===QBI) (isW()?drawFresh(px,py,false):drawQ(px,py)); else if(t===USED) drawUsed(px,py); else drawPipe(px,py,tx,ty);
+    if(t===GROUND||t===FALL) drawGround(px,py,tx,ty); else if(t===BLOCK) (TH()==='castle'?drawCBlock(px,py):TH()==='sewer'?drawSBrick(px,py):isW()?drawStone(px,py):drawBlock(px,py,tx,ty)); else if(t===SOAP) drawSoap(px,py,tx); else if(t===PB) drawPB(px,py,tx,ty); else if(t===BRICK) drawCore(px,py); else if(t===QB||t===QBT||t===QBI||t===QBD) (isW()?drawFresh(px,py,false):drawQ(px,py)); else if(t===USED) drawUsed(px,py); else drawPipe(px,py,tx,ty);
   }
   for(const d of debris){ctx.save();ctx.translate(Math.round(d.x-camX)+16,d.y+16);ctx.rotate(d.r);if(d.paper){ctx.fillStyle='#fbfaf5';ctx.fillRect(-16,-16,TILE,9);}else drawGround(-16,-16,0,0);ctx.restore();}
   for(const tr of traps) if(tr.type==='geyser'&&tr.on){
@@ -1301,6 +1424,9 @@ function draw(){
       ctx.fillStyle='#a8743c'; ctx.fillRect(x+14,gy-(on?20:40),4,on?12:30);
       ctx.fillStyle='#c42b22'; ctx.beginPath(); ctx.moveTo(x+4,gy); ctx.quadraticCurveTo(x+4,gy-12,x+16,gy-12); ctx.quadraticCurveTo(x+28,gy-12,x+28,gy); ctx.fill();
       if(on){ ctx.font='800 13px "M PLUS Rounded 1c",sans-serif'; ctx.textAlign='center'; ctx.lineWidth=4; ctx.strokeStyle='#3a2410'; const t='連打！ '+Math.max(0,8-P.mash); ctx.strokeText(t,x+16,P.y-14); ctx.fillStyle='#ffe066'; ctx.fillText(t,x+16,P.y-14); } }
+    else if(g.k==='fan'&&g.rev){ const fy=g.row*TILE; ctx.fillStyle='#7d8a90'; ctx.fillRect(x,fy,64,10); ctx.fillStyle='#3e474b'; ctx.fillRect(x+4,fy+2,56,6);
+      ctx.save(); ctx.translate(x+32,fy+6); ctx.scale(1,0.25); ctx.rotate(g.on?-frame*0.5:0); ctx.fillStyle='#c9d3d7'; for(let i=0;i<4;i++){ctx.rotate(Math.PI/2); ctx.fillRect(-3,0,6,24);} ctx.restore();
+      if(g.on){ ctx.strokeStyle='rgba(255,255,255,.55)'; ctx.lineWidth=2; for(let i=0;i<4;i++){ const lx=x+10+i*14, off=(frame*5+i*40)%(gy-fy); ctx.beginPath(); ctx.moveTo(lx,fy+14+off); ctx.lineTo(lx,fy+34+off); ctx.stroke(); } } }
     else if(g.k==='fan'){ ctx.fillStyle='#7d8a90'; ctx.fillRect(x,gy-6,64,8); ctx.fillStyle='#3e474b'; ctx.fillRect(x+4,gy-5,56,5);
       ctx.save(); ctx.translate(x+32,gy-3); ctx.scale(1,0.25); ctx.rotate(frame*0.4); ctx.fillStyle='#c9d3d7'; for(let i=0;i<4;i++){ctx.rotate(Math.PI/2); ctx.fillRect(-3,0,6,24);} ctx.restore();
       ctx.strokeStyle='rgba(230,245,250,.6)'; ctx.lineWidth=2; for(let i=0;i<4;i++){ const lx=x+10+i*14, off=(frame*4+i*40)%(7*TILE); ctx.beginPath(); ctx.moveTo(lx,gy-8-off); ctx.lineTo(lx+Math.sin(off*0.05)*4,gy-30-off); ctx.stroke(); } }
@@ -1333,7 +1459,7 @@ function draw(){
     if(f.type==='acid'){ ctx.fillStyle='rgba(190,170,60,.9)'; ctx.beginPath(); ctx.ellipse(f.x+4-camX,f.y+5,3.5,5,0,0,7); ctx.fill(); continue; }
     const x=f.x+5-camX, y=f.y+5; ctx.fillStyle='#ffb02e'; ctx.beginPath(); ctx.arc(x,y,6,0,7); ctx.fill(); ctx.fillStyle='#ff5a1f'; ctx.beginPath(); ctx.arc(x+Math.sin(f.t)*1.5,y,3.5,0,7); ctx.fill(); ctx.fillStyle='rgba(255,200,60,.5)'; ctx.beginPath(); ctx.arc(x-f.vx,y,4,0,7); ctx.fill(); }
   for(const b of bits){if(b.puff){ctx.fillStyle='rgba(255,180,80,.6)';ctx.beginPath();ctx.arc(b.x-camX,b.y,6,0,7);ctx.fill();continue;}ctx.save();ctx.translate(b.x-camX,b.y);ctx.rotate(b.r);ctx.fillStyle='#c58f55';ctx.fillRect(-6,-5,12,10);ctx.fillStyle='#e0b47c';ctx.fillRect(3,-5,3,10);ctx.restore();}
-  if(state!=='title'&&state!=='warp') drawPlayer();
+  if(state!=='title'&&state!=='warp') drawHero();
   for(const g of gims) if(g.k==='water'&&g.lvl<H){ const x0=g.x0*TILE-camX, x1=g.x1*TILE-camX;
     ctx.fillStyle='rgba(60,140,170,.42)'; ctx.fillRect(x0,g.lvl,x1-x0,H-g.lvl);
     ctx.fillStyle='rgba(200,240,250,.8)'; for(let x=x0;x<x1;x+=8) ctx.fillRect(x,g.lvl+Math.sin(x*0.08+frame*0.12)*2,8,2);
@@ -1345,14 +1471,14 @@ function draw(){
   // HUD
   if(state!=='title'){
     const txt=(t,x,y,size,col,al='left')=>{ctx.font=`800 ${size}px "M PLUS Rounded 1c",sans-serif`;ctx.textAlign=al;ctx.lineWidth=4;ctx.lineJoin='round';ctx.strokeStyle='rgba(30,22,14,.85)';ctx.strokeText(t,x,y);ctx.fillStyle=col;ctx.fillText(t,x,y);};
-    ctx.save(); ctx.translate(26,40); ctx.scale(0.8,0.8); drawUnpy(0); ctx.restore();
-    txt(stage===2?'死亡 '+deaths:'× '+String(lives).padStart(2,'0'),42,34,17,'#fff');
+    if(isS()){ for(let i=0;i<3;i++) for(let j=0;j<3;j++){ ctx.fillStyle=['#5c3714','#7a4a1e','#9a6534','#fbfaf5'][(i*7+j*3)%4]; ctx.fillRect(16+i*7,18+j*7,7,7); } } else { ctx.save(); ctx.translate(26,40); ctx.scale(0.8,0.8); drawUnpy(0); ctx.restore(); }
+    txt(isS()?'死亡 '+deaths:'× '+String(lives).padStart(2,'0'),42,34,17,'#fff');
     for(let i=0;i<3;i++){const x=110+i*20,y=26,on=i<(1+(P.big?1:0)+(P.form!=='normal'?1:0));
       ctx.fillStyle=on?'#e5383b':'rgba(255,255,255,.35)'; ctx.strokeStyle='rgba(30,22,14,.85)'; ctx.lineWidth=2;
       ctx.beginPath(); ctx.moveTo(x,y+7); ctx.bezierCurveTo(x-10,y,x-7,y-8,x,y-3); ctx.bezierCurveTo(x+7,y-8,x+10,y,x,y+7); ctx.fill(); ctx.stroke();}
     (isW()?drawGold:drawRoll)(186,27,0.9); txt('× '+papers,200,34,17,'#fff');
     txt('SCORE',330,20,12,'#ffe9a8','center'); txt(String(score).padStart(6,'0'),330,40,18,'#fff','center');
-    txt(isW()?'WORLD':'MODE',480,20,12,'#ffe9a8','center'); txt(isW()?STAGES[stage].world:(stage===2?'しょぼん':'クラシック'),480,40,18,'#fff','center');
+    txt(isW()?'WORLD':'MODE',480,20,12,'#ffe9a8','center'); txt(isW()?STAGES[stage].world:(isS()?STAGES[stage].sname:'クラシック'),480,40,18,'#fff','center');
     txt('TIME',640,20,12,'#ffe9a8','center'); txt(String(timeLeft),640,40,18,timeLeft<=100&&frame%30<15?'#ff8a7a':'#fff','center');
     if(boss&&boss.active&&!boss.dead&&boss.phase!=='flush'){ ctx.fillStyle='rgba(30,22,14,.7)'; ctx.fillRect(W/2-150,58,300,26); ctx.fillStyle='#5a1a1a'; ctx.fillRect(W/2-90,66,200,10); ctx.fillStyle='#e5383b'; ctx.fillRect(W/2-90,66,200*boss.hp/boss.max,10); txt(boss.name,W/2-96,76,12,'#fff','right'); }
     // 進み具合ゲージ
@@ -1374,6 +1500,10 @@ function draw(){
     ctx.globalAlpha=1;
   }
   if(flash>0){ctx.fillStyle=`rgba(95,138,44,${flash/24})`;ctx.fillRect(0,0,W,H);}
+  if(fakeT>0&&fakeT<110){ ctx.fillStyle='#1d1a16'; ctx.fillRect(0,0,W,H); ctx.textAlign='center';
+    ctx.font='800 34px "M PLUS Rounded 1c",sans-serif'; ctx.fillStyle='#a6d96a'; ctx.fillText('STAGE CLEAR!',W/2,H/2-60);
+    ctx.font='800 17px "M PLUS Rounded 1c",sans-serif'; ctx.fillStyle='#f0d9b5'; ctx.fillText('おめでとう！ '+(STAGES[stage].sname||'')+' クリア！',W/2,H/2-10);
+    ctx.fillStyle='#fff'; ctx.fillText('スペース か Enter で 次へ',W/2,H/2+50); }
   if(state==='title'){
     ctx.fillStyle='rgba(20,30,40,.35)'; ctx.fillRect(0,0,W,H);
     const t=(str,x,y,size,col)=>{ctx.font=`800 ${size}px "M PLUS Rounded 1c",sans-serif`;ctx.textAlign='center';ctx.lineWidth=size/5+3;ctx.lineJoin='round';ctx.strokeStyle='#3a2410';ctx.strokeText(str,x,y);ctx.fillStyle=col;ctx.fillText(str,x,y);};
@@ -1384,7 +1514,7 @@ function draw(){
       ctx.fillStyle=sel?'rgba(255,216,74,.95)':'rgba(255,255,255,.85)'; ctx.fillRect(260,y-24,420,48);
       ctx.strokeStyle='#3a2410'; ctx.lineWidth=3; ctx.strokeRect(260,y-24,420,48);
       ctx.textAlign='left'; ctx.fillStyle='#3a2410'; ctx.font='800 21px "M PLUS Rounded 1c",sans-serif'; ctx.fillText((sel?'▶ ':'　')+m.name,276,y+1);
-      ctx.font='800 13px "M PLUS Rounded 1c",sans-serif'; ctx.fillStyle='#6b5434'; ctx.fillText(m.id==='select'?'◀ '+STAGES[WORLDS[worldSel]].name+' ▶':m.desc,300,y+18); });
+      ctx.font='800 13px "M PLUS Rounded 1c",sans-serif'; ctx.fillStyle='#6b5434'; ctx.fillText(m.id==='select'?'◀ '+STAGES[WORLDS[worldSel]].name+' ▶':m.id==='shobon'?'◀ '+STAGES[SHOBON[shobonSel]].name+' ▶':m.desc,300,y+18); });
     t('↑↓ で選んで ←→ でワールド、スペース か Enter でスタート',W/2,H-26,16,'#fff');
   }
   if(state!=='play'&&state!=='goal'&&state!=='pole'&&state!=='title'){
@@ -1394,15 +1524,15 @@ function draw(){
     if(state==='intro'){
       if(msg) small(msg,H/2-90,'#ffb38a');
       big(STAGES[stage].name,H/2-30,'#fff');
-      small(stage===2?'死んだ回数 '+deaths:'ウンピー × '+lives,H/2+30,'#f0d9b5');
+      small(isS()?'死んだ回数 '+deaths:'ウンピー × '+lives,H/2+30,'#f0d9b5');
       small('タイム '+TIME0+'　'+(checkpoint?'中間ポイントから':'スタートから'),H/2+70,'#b8ad9c');
     }else if(state==='clear'){
-      big(stage==='boss2'?'ALL CLEAR!':isW()?'WORLD '+STAGES[stage].world+' CLEAR!':'STAGE CLEAR!',H/2-80,'#a6d96a');
-      small(stage==='boss2'?'トイレ王国に平和がもどった！ ありがとう、ウンピー':isW()?(STAGES[stage].next?'つぎは '+STAGES[STAGES[stage].next].name:'ウンピーは便器の中へ…'):'トイレに流されて、ウンピーは旅立った…',H/2-40,'#bfe6f5');
+      big(stage==='boss2'||stage==='sboss'?'ALL CLEAR!':isW()?'WORLD '+STAGES[stage].world+' CLEAR!':'STAGE CLEAR!',H/2-80,'#a6d96a');
+      small(stage==='sboss'?'本物の大王まで流した…！ もう罠はない、たぶん':stage==='boss2'?'トイレ王国に平和がもどった！ ありがとう、ウンピー':isW()?(STAGES[stage].next?'つぎは '+STAGES[STAGES[stage].next].name:'ウンピーは便器の中へ…'):'トイレに流されて、ウンピーは旅立った…',H/2-40,'#bfe6f5');
       small(goal.label+' +'+goal.bonus+'　タイムボーナス +'+goal.tb,H/2,'#f0d9b5');
       small('スコア '+String(score).padStart(6,'0')+(isW()?'　ゴールドうんこ × ':'　トイレットペーパー × ')+papers,H/2+32,'#f0d9b5');
-      if(stage===2) small('しょぼん風ステージ制覇！ 死んだ回数 '+deaths,H/2+56,'#ffb38a');
-      small(stage===1?'スペース か Enter で しょぼんモードへ':isW()&&STAGES[stage].next?'スペース か Enter で 次のワールドへ':'スペース か Enter で タイトルへ',H/2+(stage===2?96:80),stateT>60&&frame%50<35?'#fff':'#6b6358');
+      if(isS()) small(stage==='sboss'?'しょぼんモード完全制覇！ 合計 '+deaths+' 回死亡':STAGES[stage].sname+' 制覇！ ここまでの死亡 '+deaths+' 回（このステージ '+(deathsBy[stage]||0)+' 回）',H/2+56,'#ffb38a');
+      small(stage===1?'スペース か Enter で しょぼんモードへ':(isW()||isS())&&STAGES[stage].next?'スペース か Enter で 次のワールドへ':'スペース か Enter で タイトルへ',H/2+(isS()?96:80),stateT>60&&frame%50<35?'#fff':'#6b6358');
     }else{
       big('GAME OVER',H/2-40,'#ff8a7a');
       small('スコア '+String(score).padStart(6,'0')+'　トイレットペーパー × '+papers,H/2+5,'#f0d9b5');
