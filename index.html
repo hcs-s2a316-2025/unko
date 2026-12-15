@@ -320,52 +320,53 @@ const STAGES={
       for(let x=15;x<=18;x++){set(x,13,FALL);set(x,14,FALL);}
       pit(22,24); set(23,7,HIDDEN);
       pipe(44,2); pit(48,54); for(let x=48;x<=54;x++) set(x,13,PB);
-      pit(59,62); pit(74,77);
+      pit(59,62); pit(67,68); pit(74,77);
       for(let x=82;x<=86;x++){set(x,13,FALL);set(x,14,FALL);}
       set(108,10,QBD); set(110,10,QB); set(112,9,HIDDEN);
       pipe(116,2); }},
   s3:{shobon:true,theme:'space',grav:0.7,sname:'しょぼん1-3',next:'s4',name:'しょぼん1-3　宇宙ステーションのトイレ',goal:150,run:[150,170],cp:92,end:180,
     warps:[{fx:46,fh:3,trap:true,tx:53}],
-    gims:[{t:'fan',x:71,rev:true,row:4},{t:'fan',x:115,rev:true,row:4}],
+    gims:[{t:'fan',x:71,rev:true,row:4},{t:'fan',x:115,rev:true,row:4},{t:'spring',x:142}],
     papers:[[4,11],[5,11],[13,9],[18,11],[19,11],[29,11],[44,11],[56,11],[57,11],[66,11],[72,7],[73,7],[80,10],[82,10],[90,11],[91,11],[104,11],[112,11],[120,11],[126,11],[136,11],[146,11],[147,11]],
     fakes:[[34,11],[140,11]],
-    enemies:[['sponge',30,13,{grow:true}],['sponge',33,13,{grow:true}],['mimic',60,13],['mimic',64,13],['fly',80,9],['roach',96,13],['brush',122,13,{hang:true}],['brush',124,13,{hang:true}],['fly',145,8],['mimic',158,13]],
+    enemies:[['sponge',30,13,{grow:true}],['sponge',33,13,{grow:true}],['mimic',60,13],['mimic',64,13],['fly',80,9],['roach',96,13],['brush',122,13,{hang:true}],['brush',124,13,{hang:true}],['fly',134,8],['mimic',147,13]],
     traps:()=>[{type:'crusher',tx:20},{type:'crusher',tx:23},{type:'crusher',tx:26},{type:'fakepole',tx:40},{type:'crusher',tx:81},{type:'fakeclear',x:108*TILE},{type:'fakepole',tx:130},{type:'geyser',tx:138,h:3,t:0,on:false},{type:'crusher',tx:165}],
     build(){ ground(0,179); set(6,10,QB); set(7,10,QBD); set(8,10,QB);
       pit(12,15); set(14,8,HIDDEN);
       for(let x=38;x<=42;x++){set(x,13,FALL);set(x,14,FALL);}
-      pipe(46,3); pit(52,55); pit(70,74);
+      pipe(46,3); pit(52,55); blocks(48,10,19); pit(70,74);
       pit(78,84); for(let x=78;x<=84;x++) set(x,13,PB);
       set(98,10,QBD); blocks(99,10,1); set(100,10,QBT);
       pit(114,117);
       for(let x=128;x<=132;x++){set(x,13,FALL);set(x,14,FALL);}
-      pipe(138,3); }},
+      pipe(138,3); pipe(145,8); }},
   s4:{shobon:true,theme:'hell',sname:'しょぼん1-4',next:'t21',name:'しょぼん1-4　地獄のトイレ',goal:197,cp:95,end:200,
     boss:{kind:'robo',x:188,arena:[172,195],lock:175,gate:195,fake:true},
     warps:[{fx:51,fh:2,trap:true,tx:59}],
     gims:[{t:'fan',x:81,rev:true,row:5}],
     papers:[[3,11],[4,11],[16,11],[17,11],[29,11],[30,11],[42,10],[45,10],[54,11],[63,11],[72,11],[86,11],[87,11],[96,11],[110,8],[114,8],[124,11],[132,11],[148,11],[156,11],[157,11]],
     fakes:[[22,11],[90,11]],
-    enemies:[['rat',25,0],['sponge',31,13,{grow:true}],['mimic',35,13],['fly',43,9],['rat',59,0],['roach',103,13],['brush',118,13,{hang:true}],['brush',120,13,{hang:true}],['roach',130,13],['fly',135,8],['rat',143,0],['mimic',150,13],['sponge',154,13,{grow:true}]],
+    enemies:[['rat',25,0],['sponge',29,13,{grow:true}],['mimic',35,13],['fly',43,9],['rat',59,0],['roach',103,13],['brush',118,13,{hang:true}],['brush',120,13,{hang:true}],['roach',130,13],['fly',135,8],['rat',143,0],['mimic',150,13],['sponge',154,13,{grow:true}]],
     traps:()=>[{type:'crusher',tx:18},{type:'crusher',tx:20},{type:'crusher',tx:44},{type:'fakepole',tx:66},{type:'fakecp',x:74*TILE},{type:'geyser',tx:100,h:2,t:0,on:false},{type:'geyser',tx:106,h:3,t:0,on:false},{type:'fakeclear',x:126*TILE},{type:'faketoilet',x:136*TILE,closed:false},{type:'crusher',tx:160},{type:'crusher',tx:164}],
     build(){ ground(0,199); for(let y=1;y<=12;y++) set(195,y,BLOCK); set(5,10,QBD); set(6,10,QBD); set(7,10,QB);
       for(let x=10;x<=14;x++){set(x,13,FALL);set(x,14,FALL);}
-      pit(24,27); set(25,8,HIDDEN);
+      pit(24,27); set(25,8,HIDDEN); for(let y=10;y<=12;y++) blocks(31,y,2); pipe(33,6);
       pit(40,47); for(let x=40;x<=47;x++) set(x,13,PB);
       pipe(51,2); pit(58,61);
       for(let x=64;x<=68;x++){set(x,13,FALL);set(x,14,FALL);}
       pit(80,83); pipe(100,2); pipe(106,3);
       blocks(111,10,1); set(112,10,QBT); blocks(113,10,1);
-      pit(142,145); set(143,7,HIDDEN); }},
+      pit(142,145); set(143,7,HIDDEN); fakef(147,148); }},
   t21:{shobon:true,theme:'school',sname:'しょぼん2-1',next:'t22',name:'しょぼん2-1　夜の学校のトイレ',goal:140,run:[140,164],cp:76,end:175,
     gims:[{t:'dark',x0:32,x1:48},{t:'reverse',x0:58,x1:70}],
     specials:[[9,8,'f1up'],[120,8,'clock']],
     papers:[[4,11],[5,11],[18,11],[24,11],[29,11],[36,11],[38,11],[54,11],[60,11],[62,11],[74,11],[80,11],[90,11],[100,11],[104,10],[106,10],[118,11],[132,11],[134,11]],
     enemies:[['sponge',40,13],['roach',52,13],['fly',62,9],['mimic',88,13],['roach',124,13],['brush',128,13,{hang:true}],['sponge',136,13,{grow:true}]],
-    traps:()=>[{type:'crusher',tx:26},{type:'seat',tx:82},{type:'fakeclear',x:96*TILE},{type:'crusher',tx:112},{type:'crusher',tx:115}],
+    traps:()=>[{type:'crusher',tx:26},{type:'seat',tx:78},{type:'fakeclear',x:96*TILE},{type:'crusher',tx:112},{type:'crusher',tx:115}],
     build(){ ground(0,174); set(6,10,QB);
       pit(14,16); inv(14,16); fakef(20,22);
       pit(44,45); set(52,10,QBD); pit(64,66);
+      for(let y=10;y<=12;y++) blocks(83,y,2); for(let y=7;y<=12;y++) blocks(85,y,3);
       pit(102,108); for(let x=102;x<=108;x++) set(x,13,PB); }},
   t22:{shobon:true,theme:'highway',sname:'しょぼん2-2',next:'t23',name:'しょぼん2-2　高速道路のサービスエリア',goal:170,cp:124,end:180,
     gims:[{t:'chaser',start:8,stop:118},{t:'reverse',x0:130,x1:140}],
@@ -374,16 +375,16 @@ const STAGES={
     enemies:[['sponge',28,13],['roach',50,13],['sponge',62,13],['fly',80,8],['roach',100,13],['mimic',136,13],['sponge',162,13,{grow:true}]],
     traps:()=>[{type:'crusher',tx:45},{type:'seat',tx:146},{type:'fakepole',tx:156}],
     build(){ ground(0,179); pit(20,22); pit(35,37); fakef(55,57);
-      pit(66,72); for(let x=66;x<=72;x++) set(x,13,PB); set(78,10,QBD); pit(88,90);
+      pit(66,72); for(let x=66;x<=72;x++) set(x,13,PB); set(78,10,QBD); pit(88,90); blocks(126,10,12);
       for(let x=154;x<=158;x++){set(x,13,FALL);set(x,14,FALL);} }},
   t23:{shobon:true,theme:'ship',sname:'しょぼん2-3',next:'t24',name:'しょぼん2-3　豪華客船のトイレ',goal:170,cp:80,end:180,
     warps:[{fx:86,fh:2,trap:true,tx:97}],
     gims:[{t:'dark',x0:10,x1:24},{t:'reverse',x0:58,x1:72},{t:'fan',x:68,rev:true,row:5},{t:'chaser',start:120,stop:165}],
     specials:[[92,9,'f1up'],[104,8,'clock']],
     papers:[[5,11],[6,11],[16,11],[22,11],[30,10],[31,10],[32,10],[46,11],[56,11],[60,11],[74,11],[78,11],[84,11],[106,11],[118,11],[126,11],[138,11],[150,11],[160,11]],
-    enemies:[['sponge',20,13],['mimic',48,13],['mimic',52,13],['fly',64,8],['roach',108,13],['slider',134,13],['sponge',158,13,{grow:true}]],
+    enemies:[['sponge',20,13],['mimic',52,13],['mimic',56,13],['fly',64,8],['roach',108,13],['slider',134,13],['sponge',158,13,{grow:true}]],
     traps:()=>[{type:'crusher',tx:14},{type:'crusher',tx:18},{type:'crusher',tx:62},{type:'seat',tx:110},{type:'seat',tx:114},{type:'crusher',tx:152}],
-    build(){ ground(0,179); pit(28,34); inv(29,33); fakef(40,43);
+    build(){ ground(0,179); pit(28,34); inv(29,33); pit(46,51); inv(46,48);
       pit(67,70); pipe(86,2); pit(96,99); pit(130,132); pit(145,147); }},
   t24:{shobon:true,theme:'castle',sname:'しょぼん2-4',next:'t31',name:'しょぼん2-4　ミイラの砦',goal:43,cp:999,end:50,
     boss:{kind:'mummy',x:30,arena:[12,36],lock:15,gate:36},
@@ -394,14 +395,14 @@ const STAGES={
       for(let x=17;x<=18;x++) set(x,9,BLOCK); for(let x=29;x<=30;x++) set(x,9,BLOCK); for(let y=1;y<=12;y++) set(36,y,BLOCK); }},
   t31:{shobon:true,theme:'construction',sname:'しょぼん3-1',next:'t32',name:'しょぼん3-1　工事現場の仮設トイレ',goal:156,run:[156,172],cp:112,end:180,
     gims:[{t:'chaser',start:50,stop:110},{t:'reverse',x0:118,x1:132},{t:'dark',x0:118,x1:132}],
-    specials:[[136,9,'f1up'],[140,10,'clock']],
+    specials:[[133,9,'f1up'],[142,10,'clock']],
     papers:[[4,11],[5,11],[24,11],[28,10],[31,11],[35,10],[38,11],[48,11],[57,11],[67,11],[80,11],[86,10],[88,10],[100,11],[106,11],[114,11],[122,11],[143,11],[152,11]],
-    enemies:[['sponge',8,13],['brushK',30,13],['sponge',44,13],['roach',70,13],['fly',80,8],['slider',100,13],['mimic',150,13],['sponge',164,13,{grow:true}]],
+    enemies:[['sponge',8,13],['brushK',30,13],['sponge',44,13],['roach',70,13],['fly',80,8],['slider',100,13],['mimic',139,13],['sponge',164,13,{grow:true}]],
     traps:()=>[{type:'crusher',tx:12},{type:'crusher',tx:15},{type:'crusher',tx:18},{type:'crusher',tx:21},{type:'seat',tx:46},{type:'fakepole',tx:146},{type:'crusher',tx:168}],
     build(){ ground(0,179);
       pit(26,40); inv(27,29); for(let x=30;x<=32;x++){set(x,13,GROUND);set(x,14,GROUND);} fakef(33,33); inv(34,36); for(let x=37;x<=39;x++){set(x,13,GROUND);set(x,14,GROUND);}
       pit(60,62); pit(75,77); pit(84,90); for(let x=84;x<=90;x++) set(x,13,PB); set(96,10,QBD);
-      pit(125,126);
+      pit(125,126); for(let y=10;y<=12;y++) blocks(135,y,2); pipe(137,6);
       for(let x=144;x<=148;x++){set(x,13,FALL);set(x,14,FALL);} }},
   t32:{shobon:true,theme:'snow',sname:'しょぼん3-2',next:'t33',name:'しょぼん3-2　南極の青空トイレ',goal:172,cp:80,end:180,
     gims:[{t:'fan',x:49,rev:true,row:5},{t:'dark',x0:58,x1:72},{t:'chaser',start:100,stop:160}],
@@ -410,16 +411,16 @@ const STAGES={
     enemies:[['slider',10,13],['slider',20,13],['sponge',30,13,{grow:true}],['fly',62,8],['roach',68,13],['mimic',92,13],['mimic',96,13],['slider',120,13],['slider',126,13]],
     traps:()=>[{type:'crusher',tx:34},{type:'crusher',tx:37},{type:'crusher',tx:40},{type:'seat',tx:86},{type:'fakeclear',x:164*TILE}],
     build(){ ground(0,179); for(let x=6;x<=30;x++) set(x,13,SOAP); pit(14,15); pit(24,26);
-      pit(48,52); pit(64,65);
+      pit(48,52); pit(64,65); pit(89,90);
       for(let x=110;x<=130;x++) set(x,13,SOAP); pit(118,119); pit(140,142); }},
   t33:{shobon:true,theme:'heaven',grav:0.8,sname:'しょぼん3-3',next:'sboss',name:'しょぼん3-3　雲の上の天国トイレ',goal:150,run:[150,172],cp:90,end:180,
-    gims:[{t:'spring',x:19},{t:'reverse',x0:60,x1:120},{t:'chaser',start:60,stop:120},{t:'spring',x:129}],
+    gims:[{t:'spring',x:19},{t:'reverse',x0:60,x1:120},{t:'chaser',start:60,stop:120},{t:'spring',x:129},{t:'spring',x:65}],
     specials:[[25,4,'f1up'],[100,9,'clock']],
     papers:[[4,11],[5,11],[23,6],[27,6],[32,11],[40,11],[50,11],[56,11],[64,11],[74,11],[82,11],[92,11],[110,11],[126,11],[134,5],[136,5],[142,11]],
     enemies:[['fly',30,8],['fly',46,7],['mimic',70,13],['sponge',84,13,{grow:true}],['fly',110,8],['mimic',144,13],['slider',160,13]],
     traps:()=>[{type:'crusher',tx:40},{type:'seat',tx:78},{type:'fakepole',tx:96},{type:'crusher',tx:140},{type:'fakeclear',x:146*TILE},{type:'crusher',tx:166}],
     build(){ ground(0,179); pit(22,28); set(25,13,INV); pit(34,38); pit(44,47);
-      pit(66,68); pit(88,90); for(let x=94;x<=98;x++){set(x,13,FALL);set(x,14,FALL);} pit(104,106); pit(132,137); }},
+      pipe(68,7); pit(88,90); for(let x=94;x<=98;x++){set(x,13,FALL);set(x,14,FALL);} pit(104,106); pit(132,137); fakef(141,142); }},
   sboss:{shobon:true,theme:'gold',sname:'しょぼん3-4',name:'しょぼん3-4　大王の間…？',goal:999,cp:999,end:35,
     boss:{kind:'king',x:22,arena:[10,35],lock:12,lever:32,fake:true},
     papers:[[3,11],[4,11],[8,11]],enemies:[],
