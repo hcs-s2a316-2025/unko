@@ -46,6 +46,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-
 .touch button.a{background:rgba(229,56,59,.55)}.touch button.l{background:rgba(95,138,44,.6);font-size:16px}.touch button.b{background:rgba(242,194,48,.55)}
 .touch button.down{background:rgba(255,255,255,.55);color:#3a3128}
 .tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.maker{margin:14px 0}.edbar{display:flex;flex-wrap:wrap}.edstat{font-weight:800;margin:8px 0 2px!important;opacity:1!important}.edmsg{color:var(--brown);font-weight:800;min-height:1.5em;opacity:1!important}
+.edrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0;font-size:14px}.edrow input[type=text]{font:inherit;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:min(320px,100%)}
+.edrow input[type=range]{width:min(520px,100%)}.edrow select,.edrow button{margin-top:0}
+.filebtn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}.filebtn input{position:absolute;opacity:0;width:1px;height:1px}
+.filebtn:focus-within{outline:3px solid var(--green);outline-offset:2px}
+.pal{display:grid;gap:6px;margin:10px 0}.palg{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.palg span{width:4.5em;font-size:13px;font-weight:800;opacity:.75}
+.palg button{min-height:36px;padding:0 10px;font-size:13px;margin:0}.palg button[aria-pressed=true]{background:#ffd84a;border-color:#7a4a1e;color:#3a2410;font-weight:800}
+.lv{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--line)}.lvt{flex:1 1 260px;display:grid}.lvt span{font-size:12px;opacity:.75}.lv button{margin:0;min-height:38px;font-size:14px}
 body{touch-action:manipulation}
 </style>
 <div class="wrap">
@@ -56,6 +64,23 @@ body{touch-action:manipulation}
       <div class="pad"><button data-k="ArrowLeft" aria-label="左">◀</button><button data-k="ArrowDown" aria-label="下">▼</button><button data-k="ArrowRight" aria-label="右">▶</button></div>
       <div class="pad"><button data-k="KeyL" class="l" aria-label="技">技</button><button data-k="KeyX" class="b" aria-label="ダッシュ">B</button><button data-k="Space" class="a" aria-label="ジャンプ">A</button></div>
     </div></div>
+  <div class="panel maker" id="maker" hidden>
+    <h2>ウンピーメーカー</h2>
+    <p>マウスでステージを作って、すぐに遊んで試せます。作ったステージはこのブラウザに自動で保存されます。</p>
+    <div class="edbar"><button id="edGo" type="button">つくる画面へ</button><button id="edTest" type="button">▶ スタートからためす（P）</button><button id="edTestHere" type="button">▶ 今の場所からためす（Shift+P）</button><button id="edPub" type="button">公開する</button><button id="edNew" type="button">新しく作る</button></div>
+    <p id="edStat" class="edstat"></p><p id="edMsg" class="edmsg" role="status"></p>
+    <label class="edrow">ステージ名 <input id="edName" type="text" maxlength="30" placeholder="名無しステージ"></label>
+    <label class="edrow">背景 <select id="edTheme"></select></label>
+    <div class="edrow">背景の画像 <label class="filebtn">画像を取り込む<input id="edImg" type="file" accept="image/*"></label><button id="edBgOff" type="button" hidden>画像を外す</button></div>
+    <label class="edrow">左右に動かす <input id="edScroll" type="range" min="0" max="5632" step="1" value="0"></label>
+    <div id="edPal" class="pal"></div>
+    <label class="edrow" id="edQiRow" hidden>？（アイテム）の中身 <select id="edQi"></select></label>
+    <p class="note">ためしている途中で <kbd>E</kbd> か <kbd>Esc</kbd> を押すと、つくる画面にもどります。ステージの長さはゴールの位置で決まります（ゴールの7マス先まで）。</p>
+    <h2 style="margin-top:18px">みんなのステージ</h2>
+    <p id="lvState" class="note"></p>
+    <div id="lvList"></div>
+    <p class="note">公開や「消す」ができるのは、このページを共有されて「コントリビューター」以上になっている人です。見るだけの人は遊ぶことだけできます。</p>
+  </div>
   <div class="tools"><button id="snd">🔊 音：オン</button><button id="tch">スマホ用ボタンを表示</button></div>
   <div class="keys">
     <span><kbd>←</kbd><kbd>→</kbd> 移動</span>
@@ -70,7 +95,7 @@ body{touch-action:manipulation}
   <div class="panel">
     <h2>モードとテスト用ボタン</h2>
     <button id="restart">スタートに戻る</button>
-    <div><button id="m_w11">ぼうけんモード</button><button id="m_w21">ワールド2-1</button><button id="m_w31">ワールド3-1</button><button id="m_w41">ワールド4-1</button><button id="m_b1">中ボス</button><button id="m_b2">大ボス</button><button id="m_1">クラシックモード</button><select id="shsel" aria-label="しょぼんステージ"></select><button id="shgo">しょぼんで遊ぶ</button><button id="m_title">タイトルへ</button></div>
+    <div><button id="m_w11">ぼうけんモード</button><button id="m_w21">ワールド2-1</button><button id="m_w31">ワールド3-1</button><button id="m_w41">ワールド4-1</button><button id="m_b1">中ボス</button><button id="m_b2">大ボス</button><button id="m_1">クラシックモード</button><button id="m_mk">ウンピーメーカー</button><select id="shsel" aria-label="しょぼんステージ"></select><button id="shgo">しょぼんで遊ぶ</button><button id="m_title">タイトルへ</button></div>
     <p class="note">変身を試す（遊んでいる途中で押すと、すぐその姿になります）</p>
     <div id="formbtns"></div>
   </div>
@@ -457,6 +482,8 @@ addEventListener('keydown',e=>{
   if(e.target instanceof HTMLInputElement && e.target.type==='range'){ if([...GAME_KEYS,...JUMP,'KeyX','KeyR','ShiftLeft','ShiftRight'].includes(e.code)) e.target.blur(); else return; }
   else if(e.target instanceof HTMLInputElement) return;
   if(GAME_KEYS.includes(e.code)) e.preventDefault();
+  if(state==='edit'){ keys[e.code]=true; if(e.code==='KeyP'&&!e.repeat){ edTest(e.shiftKey); } else if(e.code==='KeyT'&&!e.repeat){ toTitleReal(); } return; }
+  if(stage==='custom'&&edMode==='test'&&(e.code==='Escape'||e.code==='KeyE')&&!e.repeat){ edEnter(); return; }
   if(state==='title'){
     if(e.code==='ArrowUp'||e.code==='KeyW') titleSel=(titleSel+MODES.length-1)%MODES.length;
     else if(e.code==='ArrowDown'||e.code==='KeyS') titleSel=(titleSel+1)%MODES.length;
@@ -475,6 +502,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{keys[e.code]=false;});
 addEventListener('blur',()=>{for(const k in keys) keys[k]=false;});
 cv.addEventListener('pointerdown',ev=>{ unlockAudio(); cv.focus({preventScroll:true});
+  if(state==='edit'){ ev.preventDefault(); edPointer(ev,'down'); return; }
   if(state==='title'){ const r=cv.getBoundingClientRect(), y=(ev.clientY-r.top)*H/r.height, x=(ev.clientX-r.left)*W/r.width;
     MODES.forEach((m,i)=>{ const my=176+i*54; if(x>260&&x<680&&y>my-24&&y<my+24){ if((m.id==='select'||m.id==='shobon')&&titleSel===i&&x>600){ titleLR(1); } else if((m.id==='select'||m.id==='shobon')&&titleSel===i&&x<340){ titleLR(-1); } else if(titleSel===i) startMode(i); else titleSel=i; } }); } });
 document.getElementById('snd').addEventListener('click',ev=>{ unlockAudio(); setMute(!muted); ev.currentTarget.blur(); });
@@ -498,10 +526,11 @@ function startLife(){goal=null;goalT=0;buildLevel();respawn();timeLeft=TIME0;tim
 function newGame(st=1){stage=st;deaths=0;deathsBy={};score=0;papers=0;lives=LIVES0;checkpoint=false;msg='';msgT=0;startLife();}
 function restartLevel(){if(state!=='title') newGame(stage);}
 const WORLDS=['w11','w21','boss1','w31','w41','boss2']; let worldSel=1;
-function startMode(i){ const m=MODES[i]; newGame(m.id==='select'?WORLDS[worldSel]:m.id==='shobon'?SHOBON[shobonSel]:m.id); sfx('item'); }
+function startMode(i){ const m=MODES[i]; if(m.id==='maker'){ edEnter(); sfx('item'); document.getElementById('maker').scrollIntoView({behavior:'smooth',block:'nearest'}); return; } newGame(m.id==='select'?WORLDS[worldSel]:m.id==='shobon'?SHOBON[shobonSel]:m.id); sfx('item'); }
 function titleLR(dir){ const id=MODES[titleSel].id; if(id==='select') worldSel=(worldSel+dir+WORLDS.length)%WORLDS.length; else if(id==='shobon') shobonSel=(shobonSel+dir+SHOBON.length)%SHOBON.length; }
-const MODES=[{id:'w11',name:'ぼうけんモード',desc:'ワールド1-1から順番に'},{id:'select',name:'ワールドをえらぶ',desc:''},{id:1,name:'クラシックモード',desc:'最初に作ったステージ'},{id:'shobon',name:'しょぼんモード',desc:''}];
-function toTitle(){newGame('w11'); state='title';}
+const MODES=[{id:'w11',name:'ぼうけんモード',desc:'ワールド1-1から順番に'},{id:'select',name:'ワールドをえらぶ',desc:''},{id:1,name:'クラシックモード',desc:'最初に作ったステージ'},{id:'shobon',name:'しょぼんモード',desc:''},{id:'maker',name:'ウンピーメーカー',desc:'ステージを作って公開・みんなのステージで遊ぶ'}];
+function toTitleReal(){ newGame('w11'); state='title'; }
+function toTitle(){ if(stage==='custom'&&edMode==='test'&&state!=='edit'){ edEnter(); return; } newGame('w11'); state='title';}
 const FORMS={fire:{name:'激辛ウンピー',item:'curry'},rock:{name:'カチコチウンピー',item:'cheese'},liquid:{name:'ゲリラウンピー',item:'milk'},corn:{name:'コーンウンピー',item:'corn'},bubble:{name:'バブルウンピー',item:'soap'},smell:{name:'ニオイウンピー',item:'kusaya'}};
 const ITEM2FORM={curry:'fire',cheese:'rock',milk:'liquid',corn:'corn',soap:'bubble',kusaya:'smell'};
 function setForm(f){ if(f!=='normal') sfx('power');
@@ -520,7 +549,7 @@ function hurtPlayer(text){ if(P.dead||P.inv>0||state!=='play'||P.form==='rock') 
   else killPlayer(text); }
 function loseLife(){if(isS()){deaths++;deathsBy[stage]=(deathsBy[stage]||0)+1;startLife();return;} lives--; if(lives<=0){state='over';stateT=0;sfx('over');} else startLife();}
 function gotPaper(){papers++; sfx('gold'); if(papers%ONEUP===0){lives++; sfx('oneup');floats.push({x:P.x+P.w/2,y:P.y-8,t:70,text:'1UP!'});}}
-function respawn(){const sp=checkpoint?CP:START;Object.assign(P,{big:false,form:'normal',hip:false,gasCD:0,h:28,inv:0,growT:0,x:sp.x,y:sp.y,vx:0,vy:0,onGround:false,face:1,sx:1,sy:1,dead:false,deadT:0,stuck:false,mash:0,swim:false,spring:null});look=0;camX=Math.max(camL,Math.min(camR-W,P.x+P.w/2-W/2));P.px=P.x;P.py=P.y;prevCam=camX;}
+function respawn(){const sp=checkpoint?CP:((STAGES[stage]&&STAGES[stage].start)||START);Object.assign(P,{big:false,form:'normal',hip:false,gasCD:0,h:28,inv:0,growT:0,x:sp.x,y:sp.y,vx:0,vy:0,onGround:false,face:1,sx:1,sy:1,dead:false,deadT:0,stuck:false,mash:0,swim:false,spring:null});look=0;camX=Math.max(camL,Math.min(camR-W,P.x+P.w/2-W/2));P.px=P.x;P.py=P.y;prevCam=camX;}
 function killPlayer(text){ if(P.dead) return; sfx('die'); P.dead=true; P.deadT=0; P.vy=-9; P.vx=0; msg=text; msgT=110; }
 const hit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 function defeat(e,how){ sfx(how==='flip'?'kick':'stomp'); e.dead=true; e.deadT=0; score+=200; floats.push({x:e.x+e.w/2,y:e.y,t:40,text:'+200'});
@@ -822,7 +851,9 @@ function goalUpdate(){
   for(let i=floats.length-1;i>=0;i--){floats[i].y-=0.8;if(--floats[i].t<=0)floats.splice(i,1);}
 }
 function update(){
+  if(state==='edit'){ edTick(); return; }
   if(state==='intro'){ if(--stateT<=0){state='play';jumpQueued=false;msg='';msgT=0;} return; }
+  if(state==='clear'&&stage==='custom'){ stateT++; if(jumpQueued&&stateT>60){ jumpQueued=false; edAfterClear(); } jumpQueued=false; return; }
   if(state==='clear'){ stateT++; if(jumpQueued&&stateT>60){jumpQueued=false; if(stage===1){stage=2;deaths=0;checkpoint=false;startLife();} else if(STAGES[stage].next){stage=STAGES[stage].next;checkpoint=false;startLife();} else toTitle();} jumpQueued=false; return; }
   if(state==='title'){ return; }
   if(state==='pole'){ poleUpdate(); return; }
@@ -1042,6 +1073,7 @@ function drawCastle(){
     ctx.fillStyle='#fbfaf5'; ctx.fillRect(x+15,160,16,30); ctx.beginPath(); ctx.ellipse(x+23,190,12,4,0,0,7); ctx.fill(); }
 }
 function drawBG(){
+  { const S=STAGES[stage]; if(S&&S.bgEl&&S.bgEl.complete&&S.bgEl.naturalWidth){ drawImgBG(S.bgEl); return; } }
   if(TH()==='sky'){drawSky();return;}
   if(TH()==='sewer'){drawSewer();return;}
   if(TH()==='castle'){drawCastle();return;}
@@ -1498,7 +1530,7 @@ function drawUnpy(wt){
 const MOS=document.createElement('canvas'); MOS.width=MOS.height=96; const mctx=MOS.getContext('2d');
 const MOS2=document.createElement('canvas'); MOS2.width=MOS2.height=12; const m2=MOS2.getContext('2d');
 function drawHero(){
-  if(!isS()){ drawPlayer(); return; }
+  if(!isS()||STAGES[stage].custom){ drawPlayer(); return; }
   const real=ctx, sx=Math.round(P.x+P.w/2-camX), sy=Math.round(P.y+P.h);
   mctx.clearRect(0,0,96,96); ctx=mctx; ctx.save(); ctx.translate(48-sx,84-sy); drawPlayer(); ctx.restore(); ctx=real;
   m2.clearRect(0,0,12,12); m2.imageSmoothingEnabled=true; m2.drawImage(MOS,0,0,96,96,0,0,12,12);
@@ -1621,6 +1653,7 @@ function draw(){
   ctx.globalAlpha=1;
   if(inDark&&state==='play'){ ctx.fillStyle='rgba(0,0,0,.97)'; ctx.fillRect(0,0,W,H);
     const ex=P.x+P.w/2-camX+P.face*5, ey=P.y+P.h-17*(P.big?1.5:1); ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(ex-4,ey,2.6,0,7); ctx.arc(ex+4,ey,2.6,0,7); ctx.fill(); }
+  if(state==='edit'){ edOverlay(); return; }
   // HUD
   if(state!=='title'){
     const txt=(t,x,y,size,col,al='left')=>{ctx.font=`800 ${size}px "M PLUS Rounded 1c",sans-serif`;ctx.textAlign=al;ctx.lineWidth=4;ctx.lineJoin='round';ctx.strokeStyle='rgba(30,22,14,.85)';ctx.strokeText(t,x,y);ctx.fillStyle=col;ctx.fillText(t,x,y);};
@@ -1685,7 +1718,7 @@ function draw(){
       small(goal.label+' +'+goal.bonus+'　タイムボーナス +'+goal.tb,H/2,'#f0d9b5');
       small('スコア '+String(score).padStart(6,'0')+(isW()?'　ゴールドうんこ × ':'　トイレットペーパー × ')+papers,H/2+32,'#f0d9b5');
       if(isS()) small(stage==='sboss'?'しょぼんモード完全制覇！ 合計 '+deaths+' 回死亡':STAGES[stage].sname+' 制覇！ ここまでの死亡 '+deaths+' 回（このステージ '+(deathsBy[stage]||0)+' 回）',H/2+56,'#ffb38a');
-      small(stage===1?'スペース か Enter で しょぼんモードへ':(isW()||isS())&&STAGES[stage].next?'スペース か Enter で 次のワールドへ':'スペース か Enter で タイトルへ',H/2+(isS()?96:80),stateT>60&&frame%50<35?'#fff':'#6b6358');
+      small(stage==='custom'?(edMode==='test'?'スペース か Enter で つくる画面へ':'スペース か Enter で もどる'):stage===1?'スペース か Enter で しょぼんモードへ':(isW()||isS())&&STAGES[stage].next?'スペース か Enter で 次のワールドへ':'スペース か Enter で タイトルへ',H/2+(isS()?96:80),stateT>60&&frame%50<35?'#fff':'#6b6358');
     }else{
       big('GAME OVER',H/2-40,'#ff8a7a');
       small('スコア '+String(score).padStart(6,'0')+'　トイレットペーパー × '+papers,H/2+5,'#f0d9b5');
@@ -1711,6 +1744,220 @@ function loop(now){
   P.x=rx; P.y=ry; camX=rc; for(const [e,x,y] of ee){e.x=x;e.y=y;}
   requestAnimationFrame(loop);
 }
+
+/* ---------- ウンピーメーカー（プレイしながら作る） ---------- */
+const ED_THEMES=[['toilet','公衆トイレ'],['sky','草原'],['sewer','下水道'],['bath','お風呂'],['town','夕方の町'],['castle','お城'],['pink','ピンク'],['jungle','ジャングル'],['space','宇宙'],['hell','地獄'],['gold','金ピカ'],['school','夜の学校'],['highway','高速道路'],['ship','豪華客船'],['construction','工事現場'],['snow','南極'],['heaven','天国']];
+const ED_QI=[['curry','カレー（激辛）'],['cheese','チーズ（カチコチ）'],['milk','牛乳（とろとろ）'],['corn','とうもろこし'],['soap','ハンドソープ（あわ）'],['kusaya','くさや（悪臭）']];
+const ED_PAL=[
+  ['特別',[['start','スタート'],['goal','ゴール'],['cp','中間'],['erase','消しゴム']]],
+  ['地形',[['t1','地面'],['t2','ブロック'],['t9','レンガ'],['t3','土管'],['t11','すべる床'],['t12','くずれる床'],['t7','落ちる床'],['t14','見えない床'],['t15','ニセの床'],['t6','かくれブロック']]],
+  ['はこ',[['t4','？（紙）'],['t10','？（アイテム）'],['t8','？（ハエ）'],['t13','？（ドクロ）']]],
+  ['敵',[['e_sponge','タワシーノ'],['e_roach','ゴキブリ'],['e_brushK','ブラシガメ'],['e_slider','ブラシ立て'],['e_fly','コバエ'],['e_rat','ネズミ'],['e_plunger','スッポンガブ'],['e_mimic','ニセウンピー']]],
+  ['しかけ',[['g_spring','バネ'],['g_fan','上向き扇風機'],['g_fanr','下向き扇風機'],['z_reverse','操作逆転ゾーン'],['z_dark','停電ゾーン'],['z_chaser','巨大うんこ']]],
+  ['わな',[['r_crusher','落ちる天井'],['r_seat','閉じる便座'],['r_faketoilet','故障中トイレ'],['r_fakeclear','ニセのクリア']]],
+  ['もの',[['i_paper','トイレットペーパー'],['i_fake','ニセの紙'],['i_f1up','ニセ1UP'],['i_clock','時計']]]];
+const ED_LABEL={}; for(const [,g] of ED_PAL) for(const [id,l] of g) ED_LABEL[id]=l;
+const ED_EK=['sponge','roach','brushK','slider','fly','rat','plunger','mimic'], ED_GK=['spring','fan','fanr'], ED_ZK=['reverse','dark','chaser'], ED_RK=['crusher','seat','faketoilet','fakeclear'], ED_IK=['paper','fake','f1up','clock'];
+let ED=null, edCam=0, edTool='t1', edQi='curry', edDrag=null, edHover=null, edMode='test', edFromHere=false, edPlayId=null, edPlayAuthor='', edSaveT=0, edKeysOn=false;
+const BGCACHE=new Map();
+function edBlank(){ const t=[]; for(let y=0;y<ROWS;y++) t.push(new Array(LW).fill(0)); for(let x=0;x<50;x++){t[13][x]=GROUND;t[14][x]=GROUND;}
+  return {v:1,name:'',theme:'toilet',bg:'',bgAsset:'',goal:44,cp:-1,start:[3,12],tiles:t,objs:[],qi:{},pubId:'',verified:false}; }
+const clampI=(v,a,b)=>Math.max(a,Math.min(b,Math.round(+v||0)));
+function edEnd(e){ return Math.min(LW,Math.max(24,e.goal+7)); }
+function bgImg(src){ if(!src) return null; let im=BGCACHE.get(src); if(!im){ im=new Image(); im.src=src; BGCACHE.set(src,im); } return im; }
+function edBgSrc(e){ if(e.bg&&/^data:image\/(jpeg|png|webp);base64,/.test(e.bg)) return e.bg; if(e.bgAsset&&/^[\w-]{4,200}$/.test(e.bgAsset)) return '/_blob/'+e.bgAsset; return ''; }
+function edToStage(e){
+  const enemies=[], gims=[], traps=[], papers=[], specials=[], fakes=[];
+  for(const o of e.objs){
+    if(o.t==='e'){ if(o.k==='rat') enemies.push(['rat',o.x,0]); else if(o.k==='fly') enemies.push(['fly',o.x,o.y]); else if(o.k==='plunger') enemies.push(['plunger',o.x,o.y]); else enemies.push([o.k,o.x,o.y+1]); }
+    else if(o.t==='g'){ if(o.k==='fanr') gims.push({t:'fan',x:o.x,rev:true,row:Math.max(1,o.y)}); else gims.push({t:o.k,x:o.x}); }
+    else if(o.t==='z'){ const a=Math.min(o.x0,o.x1), b=Math.max(o.x0,o.x1)+1; if(o.k==='chaser') gims.push({t:'chaser',start:a,stop:b}); else gims.push({t:o.k,x0:a,x1:b}); }
+    else if(o.t==='r'){ if(o.k==='crusher'||o.k==='seat') traps.push({type:o.k,tx:o.x}); else if(o.k==='faketoilet') traps.push({type:'faketoilet',x:o.x*TILE,closed:false}); else traps.push({type:'fakeclear',x:o.x*TILE}); }
+    else if(o.t==='i'){ if(o.k==='paper') papers.push([o.x,o.y]); else if(o.k==='fake') fakes.push([o.x,o.y]); else specials.push([o.x,o.y,o.k]); }
+  }
+  const src=edBgSrc(e);
+  STAGES.custom={shobon:true,custom:true,theme:e.theme,sname:(e.name||'メーカー').slice(0,12),name:e.name||'名無しステージ',goal:e.goal,cp:e.cp>=0?e.cp:LW+60,end:edEnd(e),
+    start:{x:e.start[0]*TILE+4,y:(e.start[1]+1)*TILE-28},papers,specials,fakes,enemies,gims,traps:()=>traps.map(t=>({...t})),qitems:{...e.qi},bgEl:bgImg(src),
+    build(){ for(let y=0;y<ROWS;y++) for(let x=0;x<LW;x++) map[y][x]=e.tiles[y][x]||0; }};
+}
+function edPlaceP(){ const s=STAGES.custom.start; P.x=s.x; P.y=s.y; P.px=P.x; P.py=P.y; P.dead=false; P.face=1; P.big=false; P.h=28; P.form='normal'; P.vx=0; P.vy=0; }
+function edRebuild(){ edToStage(ED); stage='custom'; checkpoint=false; buildLevel(); edPlaceP(); if(state==='edit') for(const e of enemies) if(e.kind!=='rat'&&e.kind!=='plunger') e.active=true; }
+function edChanged(look){ if(!look) ED.verified=false; edRebuild(); edSaveSoon(); edStatus(); }
+function edSaveSoon(){ clearTimeout(edSaveT); edSaveT=setTimeout(edSaveLocal,400); }
+function edSaveLocal(){ try{ localStorage.setItem('unko_maker_v1',JSON.stringify(edSerialize(ED,true))); }catch(e){ edMsg('ブラウザに保存できませんでした（画像が大きすぎるかもしれません）'); } }
+function edSerialize(e,local){ const end=edEnd(e); const rows=e.tiles.map(r=>r.slice(0,end).map(v=>v.toString(16)).join(''));
+  return {v:1,name:(e.name||'').slice(0,30),theme:e.theme,bg:local||!e.bgAsset?e.bg:'',bgAsset:e.bgAsset||'',goal:e.goal,cp:e.cp,start:e.start,tiles:rows,objs:e.objs,qi:e.qi,pubId:local?e.pubId:undefined,verified:local?e.verified:undefined}; }
+function edParse(d){ // 保存データ・公開データは信用しないで、形と範囲を確かめて読み込む
+  const e=edBlank(); if(!d||typeof d!=='object') return e;
+  e.name=typeof d.name==='string'?d.name.slice(0,30):''; e.theme=ED_THEMES.some(t=>t[0]===d.theme)?d.theme:'toilet';
+  e.bg=typeof d.bg==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d.bg)?d.bg:''; e.bgAsset=typeof d.bgAsset==='string'&&/^[\w-]{4,200}$/.test(d.bgAsset)?d.bgAsset:'';
+  e.goal=clampI(d.goal,10,LW-7); e.cp=d.cp>=0?clampI(d.cp,1,LW-1):-1; e.start=Array.isArray(d.start)?[clampI(d.start[0],0,LW-1),clampI(d.start[1],0,12)]:[3,12];
+  for(let y=0;y<ROWS;y++) e.tiles[y].fill(0);
+  if(Array.isArray(d.tiles)) d.tiles.slice(0,ROWS).forEach((r,y)=>{ if(typeof r!=='string') return; for(let x=0;x<Math.min(LW,r.length);x++){ const v=parseInt(r[x],16); e.tiles[y][x]=(v>=0&&v<=15&&v!==USED)?v:0; } });
+  e.objs=[]; if(Array.isArray(d.objs)) for(const o of d.objs.slice(0,600)){ if(!o||typeof o!=='object') continue; const x=clampI(o.x,0,LW-1), y=clampI(o.y,0,ROWS-1);
+    if(o.t==='e'&&ED_EK.includes(o.k)) e.objs.push({t:'e',k:o.k,x,y}); else if(o.t==='g'&&ED_GK.includes(o.k)) e.objs.push({t:'g',k:o.k,x,y});
+    else if(o.t==='z'&&ED_ZK.includes(o.k)) e.objs.push({t:'z',k:o.k,x0:clampI(o.x0,0,LW-1),x1:clampI(o.x1,0,LW-1)}); else if(o.t==='r'&&ED_RK.includes(o.k)) e.objs.push({t:'r',k:o.k,x,y});
+    else if(o.t==='i'&&ED_IK.includes(o.k)) e.objs.push({t:'i',k:o.k,x,y}); }
+  e.qi={}; if(d.qi&&typeof d.qi==='object') for(const k of Object.keys(d.qi).slice(0,300)){ if(/^\d{1,3},\d{1,2}$/.test(k)&&ED_QI.some(q=>q[0]===d.qi[k])) e.qi[k]=d.qi[k]; }
+  e.pubId=typeof d.pubId==='string'&&/^[\w-]{1,80}$/.test(d.pubId)?d.pubId:''; e.verified=d.verified===true; return e; }
+function edLoadLocal(){ try{ const s=localStorage.getItem('unko_maker_v1'); if(s) return edParse(JSON.parse(s)); }catch(e){} return edBlank(); }
+
+/* 入る・出る */
+function edShowPanel(on){ const p=document.getElementById('maker'); if(p) p.hidden=!on; }
+function edEnter(){ if(!ED) ED=edLoadLocal(); edMode='test'; edPlayId=null; state='edit'; msg=''; msgT=0; goal=null; edRebuild();
+  edCam=Math.max(0,Math.min(LW*TILE-W,edCam)); camX=edCam; prevCam=camX; edShowPanel(true); edSyncForm(); edStatus(); cv.focus({preventScroll:true}); }
+function edTest(here){ edFromHere=!!here; edRebuild(); if(here){ const c=Math.floor((edCam+W/2)/TILE); let r=12; for(let y=1;y<13;y++){ if(!solid(c,y)&&solid(c,y+1)){ r=y; break; } } STAGES.custom.start={x:c*TILE+4,y:(r+1)*TILE-28}; }
+  edMode='test'; const st=STAGES.custom.start; newGame('custom'); STAGES.custom.start=st; respawn(); state='intro'; stateT=30; msg=here?'ここからテスト（クリアチェックにはなりません）':'スタートからテスト：クリアすると公開できます'; msgT=120; }
+function edAfterClear(){ if(edMode==='test'){ if(!edFromHere){ ED.verified=true; edSaveLocal(); edMsg('クリアチェックOK！ 公開できます'); } edEnter(); }
+  else { edRecordClear(); toTitle(); edShowPanel(true); document.getElementById('maker').scrollIntoView({behavior:'smooth',block:'start'}); } }
+function edTick(){ const sp=(keys.ShiftLeft||keys.ShiftRight)?20:8; if(keys.ArrowLeft||keys.KeyA) edCam-=sp; if(keys.ArrowRight||keys.KeyD) edCam+=sp;
+  edCam=Math.max(0,Math.min(LW*TILE-W,edCam)); camX=edCam; const sc=document.getElementById('edScroll'); if(sc&&+sc.value!==Math.round(edCam)) sc.value=Math.round(edCam); }
+
+/* 置く・消す */
+const edObjAt=(x,y)=>ED.objs.findIndex(o=>o.t!=='z'&&o.x===x&&o.y===y);
+function edCell(ev){ const r=cv.getBoundingClientRect(); const mx=(ev.clientX-r.left)*W/r.width, my=(ev.clientY-r.top)*H/r.height; return {x:Math.floor((mx+edCam)/TILE),y:Math.floor(my/TILE),mx,my}; }
+function edApply(c,tool,first){ const {x,y}=c; if(x<0||x>=LW||y<0||y>=ROWS) return false; let ch=false;
+  const rmObj=()=>{ const i=edObjAt(x,y); if(i>=0){ ED.objs.splice(i,1); return true; } return false; };
+  if(tool==='erase'){ if(rmObj()) return true; if(ED.tiles[y][x]){ ED.tiles[y][x]=0; delete ED.qi[x+','+y]; return true; }
+    if(first&&y<=2){ const i=ED.objs.findIndex(o=>o.t==='z'&&x>=Math.min(o.x0,o.x1)&&x<=Math.max(o.x0,o.x1)); if(i>=0){ ED.objs.splice(i,1); return true; } }
+    if(first&&ED.cp===x){ ED.cp=-1; return true; } return false; }
+  if(tool==='start'){ if(y>12) return false; if(ED.start[0]!==x||ED.start[1]!==y){ ED.start=[x,y]; return true; } return false; }
+  if(tool==='goal'){ const g=clampI(x,10,LW-7); if(g!==ED.goal){ ED.goal=g; return true; } return false; }
+  if(tool==='cp'){ if(!first) return false; ED.cp=ED.cp===x?-1:x; return true; }
+  if(tool[0]==='t'){ const v=+tool.slice(1);
+    if(v===PIPE){ for(const xx of [x,x+1]) if(xx<LW&&ED.tiles[y][xx]!==PIPE){ ED.tiles[y][xx]=PIPE; ch=true; } return ch; }
+    if(ED.tiles[y][x]!==v){ ED.tiles[y][x]=v; ch=true; } if(v===QBI){ if(ED.qi[x+','+y]!==edQi){ ED.qi[x+','+y]=edQi; ch=true; } } else delete ED.qi[x+','+y]; return ch; }
+  const [kind,k]=tool.split('_');
+  if(kind==='z') return false; // ゾーンはドラッグで決める
+  if(kind==='e'&&k==='plunger'){ if(ED.tiles[y][x]!==PIPE){ edMsg('スッポンガブは土管の上をクリックして置きます'); return false; }
+    const lx=(x>0&&ED.tiles[y][x-1]===PIPE&&!(x>1&&ED.tiles[y][x-2]===PIPE))?x-1:x; let ty=y; while(ty>0&&ED.tiles[ty-1][lx]===PIPE) ty--;
+    const i=ED.objs.findIndex(o=>o.t==='e'&&o.k==='plunger'&&o.x===lx); if(i>=0) return false; ED.objs.push({t:'e',k:'plunger',x:lx,y:ty}); return true; }
+  const cur=edObjAt(x,y); if(cur>=0&&ED.objs[cur].t===kind&&ED.objs[cur].k===k) return false; if(cur>=0) ED.objs.splice(cur,1);
+  if(kind==='r'&&ED.objs.some(o=>o.t==='r'&&o.x===x)) return false;
+  ED.objs.push({t:kind,k,x,y}); return true; }
+function edPointer(ev,type){ const c=edCell(ev); edHover=c;
+  if(type==='down'){ const tool=ev.button===2?'erase':edTool; if(tool.startsWith('z_')){ edDrag={zone:tool.slice(2),x0:c.x,x1:c.x}; return; }
+    edDrag={tool,last:c.x+','+c.y}; if(edApply(c,tool,true)) edChanged(); return; }
+  if(type==='move'&&edDrag){ if(edDrag.zone){ edDrag.x1=c.x; return; } const key=c.x+','+c.y; if(key!==edDrag.last){ edDrag.last=key; if(edApply(c,edDrag.tool,false)) edChanged(); } return; }
+  if(type==='up'&&edDrag){ if(edDrag.zone){ const a=clampI(Math.min(edDrag.x0,edDrag.x1),0,LW-1), b=clampI(Math.max(edDrag.x0,edDrag.x1),0,LW-1);
+      ED.objs.push({t:'z',k:edDrag.zone,x0:a,x1:Math.max(b,a+(edDrag.zone==='chaser'?20:3))}); edChanged(); } edDrag=null; } }
+
+/* つくる画面の重ね描き */
+function edOverlay(){ const end=edEnd(ED);
+  ctx.strokeStyle='rgba(255,255,255,.18)'; ctx.lineWidth=1; const o=edCam%TILE;
+  for(let x=-o;x<W;x+=TILE){ ctx.beginPath(); ctx.moveTo(x+0.5,0); ctx.lineTo(x+0.5,H); ctx.stroke(); }
+  for(let y=0;y<H;y+=TILE){ ctx.beginPath(); ctx.moveTo(0,y+0.5); ctx.lineTo(W,y+0.5); ctx.stroke(); }
+  const ex=end*TILE-edCam; if(ex<W){ ctx.fillStyle='rgba(0,0,0,.55)'; ctx.fillRect(Math.max(0,ex),0,W-Math.max(0,ex),H); }
+  const t0=Math.max(0,Math.floor(edCam/TILE)), t1=Math.min(LW-1,t0+COLS+1);
+  ctx.textAlign='center'; ctx.font='800 11px "M PLUS Rounded 1c",sans-serif';
+  for(let y=0;y<ROWS;y++) for(let x=t0;x<=t1;x++){ const v=ED.tiles[y][x], px=x*TILE-edCam, py=y*TILE;
+    if(v===INV||v===HIDDEN){ ctx.fillStyle=v===INV?'rgba(120,220,255,.35)':'rgba(255,230,120,.35)'; ctx.fillRect(px+2,py+2,TILE-4,TILE-4); ctx.strokeStyle='rgba(255,255,255,.8)'; ctx.setLineDash([4,3]); ctx.strokeRect(px+2.5,py+2.5,TILE-5,TILE-5); ctx.setLineDash([]); ctx.fillStyle='#fff'; ctx.fillText(v===INV?'見えない':'かくれ',px+16,py+20); }
+    if(v===FAKE){ ctx.fillStyle='rgba(255,60,60,.35)'; ctx.fillRect(px,py,TILE,TILE); ctx.fillStyle='#fff'; ctx.fillText('ニセ',px+16,py+20); }
+    if(v===QBI){ ctx.fillStyle='#fff'; ctx.fillText((ED_QI.find(q=>q[0]===ED.qi[x+','+y])||['','カレー'])[1].slice(0,3),px+16,py-2); } }
+  const tag=(text,x,y,col)=>{ ctx.font='800 11px "M PLUS Rounded 1c",sans-serif'; const w=ctx.measureText(text).width+8; ctx.fillStyle=col||'rgba(40,30,20,.85)'; ctx.fillRect(x-w/2,y-12,w,15); ctx.fillStyle='#fff'; ctx.fillText(text,x,y); };
+  for(const ob of ED.objs){
+    if(ob.t==='z'){ const a=Math.min(ob.x0,ob.x1)*TILE-edCam, b=(Math.max(ob.x0,ob.x1)+1)*TILE-edCam; if(b<0||a>W) continue; const col=ob.k==='reverse'?'rgba(150,80,220,.22)':ob.k==='dark'?'rgba(0,0,0,.35)':'rgba(122,74,30,.22)';
+      ctx.fillStyle=col; ctx.fillRect(a,0,b-a,13*TILE); tag(ED_LABEL['z_'+ob.k],Math.max(a+50,Math.min(b-50,W/2)),48,ob.k==='reverse'?'#6b3fa0':ob.k==='dark'?'#222':'#7a4a1e'); continue; }
+    const px=ob.x*TILE-edCam+16; if(px<-40||px>W+40) continue;
+    if(ob.t==='e'&&ob.k==='plunger') tag('スッポンガブ',px+16,ob.y*TILE-6,'#4e7a22');
+    if(ob.t==='e'&&ob.k==='rat') tag('ネズミ',px,22,'#6b5434');
+    if(ob.t==='e'&&ob.k==='mimic') tag('ニセ',px,ob.y*TILE-4,'#b23a3a');
+    if(ob.t==='i'&&ob.k!=='paper') tag(ED_LABEL['i_'+ob.k],px,ob.y*TILE-2,'#b23a3a');
+    if(ob.t==='r'&&ob.k==='fakeclear') tag('ニセのクリア',px+24,13*TILE-120,'#b23a3a');
+    if(ob.t==='r'&&ob.k==='faketoilet') tag('故障中',px+24,13*TILE-120,'#b23a3a');
+    if(ob.t==='g'&&ob.k==='fanr') tag('下向き風',px+16,ob.y*TILE+28,'#3e474b'); }
+  if(ED.cp<0){} else { const x=ED.cp*TILE-edCam+16; if(x>-40&&x<W+40) tag('中間',x,13*TILE-96,'#2f6b3a'); }
+  { const x=ED.start[0]*TILE-edCam+16; if(x>-40&&x<W+40) tag('スタート',x,ED.start[1]*TILE-6,'#1f5f8b'); }
+  { const x=ED.goal*TILE-edCam+40; if(x>-60&&x<W+60) tag('ゴール（ここで長さが決まる）',x,13*TILE-150,'#7a4a1e'); }
+  if(edDrag&&edDrag.zone){ const a=Math.min(edDrag.x0,edDrag.x1)*TILE-edCam, b=(Math.max(edDrag.x0,edDrag.x1)+1)*TILE-edCam; ctx.strokeStyle='#ffd84a'; ctx.lineWidth=3; ctx.strokeRect(a,2,b-a,13*TILE-4); }
+  if(edHover&&edHover.y>=0&&edHover.y<ROWS){ const px=edHover.x*TILE-edCam, py=edHover.y*TILE; ctx.strokeStyle='#ffd84a'; ctx.lineWidth=2; ctx.strokeRect(px+1,py+1,(edTool==='t3'?2:1)*TILE-2,TILE-2); }
+  // 上の帯
+  ctx.fillStyle='rgba(30,22,14,.78)'; ctx.fillRect(0,0,W,26); ctx.textAlign='left'; ctx.font='800 13px "M PLUS Rounded 1c",sans-serif'; ctx.fillStyle='#ffd84a';
+  ctx.fillText('つくる：'+(ED_LABEL[edTool]||'')+(edTool==='t10'?'（'+ED_QI.find(q=>q[0]===edQi)[1]+'）':''),8,18);
+  ctx.fillStyle='#fff'; ctx.fillText('左クリック 置く／右クリック 消す／←→ 動かす／P ためす',230,18);
+  ctx.textAlign='right'; ctx.fillStyle=ED.verified?'#a6d96a':'#ffb38a'; ctx.fillText(ED.verified?'クリアチェック済み':'クリアチェックまだ',W-8,18); }
+
+/* 画面下のパネル */
+function edMsg(t){ const s=document.getElementById('edMsg'); if(s) s.textContent=t; }
+function edStatus(){ const s=document.getElementById('edStat'); if(!s||!ED) return; s.textContent='長さ：'+edEnd(ED)+'マス（ゴールは'+ED.goal+'マス目）　'+(ED.verified?'クリアチェック済み：公開できます':'スタートからためしてクリアすると公開できます')+(ED.pubId?'　（公開中のステージを編集しています）':''); }
+function edSyncForm(){ const n=document.getElementById('edName'), th=document.getElementById('edTheme'); if(n) n.value=ED.name; if(th) th.value=ED.theme; const sc=document.getElementById('edScroll'); if(sc){ sc.max=LW*TILE-W; sc.value=edCam; }
+  for(const b of document.querySelectorAll('#edPal button')) b.setAttribute('aria-pressed',b.dataset.tool===edTool?'true':'false'); document.getElementById('edQiRow').hidden=edTool!=='t10';
+  document.getElementById('edBgOff').hidden=!edBgSrc(ED); }
+function edBuildPanel(){
+  const pal=document.getElementById('edPal'); for(const [g,list] of ED_PAL){ const d=document.createElement('div'); d.className='palg'; const h=document.createElement('span'); h.textContent=g; d.appendChild(h);
+    for(const [id,l] of list){ const b=document.createElement('button'); b.type='button'; b.textContent=l; b.dataset.tool=id; b.addEventListener('click',()=>{ edTool=id; edSyncForm(); if(state==='edit') cv.focus({preventScroll:true}); }); d.appendChild(b); } pal.appendChild(d); }
+  const th=document.getElementById('edTheme'); for(const [id,l] of ED_THEMES){ const o=document.createElement('option'); o.value=id; o.textContent=l; th.appendChild(o); }
+  th.addEventListener('change',()=>{ if(!ED) ED=edLoadLocal(); ED.theme=th.value; edChanged(true); });
+  const qs=document.getElementById('edQi'); for(const [id,l] of ED_QI){ const o=document.createElement('option'); o.value=id; o.textContent=l; qs.appendChild(o); } qs.addEventListener('change',()=>{ edQi=qs.value; });
+  document.getElementById('edName').addEventListener('input',ev=>{ if(!ED) ED=edLoadLocal(); ED.name=ev.target.value.slice(0,30); edToStage(ED); edSaveSoon(); });
+  document.getElementById('edScroll').addEventListener('input',ev=>{ edCam=+ev.target.value; });
+  document.getElementById('edGo').addEventListener('click',()=>edEnter());
+  document.getElementById('m_mk').addEventListener('click',()=>{ edEnter(); document.getElementById('maker').scrollIntoView({behavior:'smooth',block:'nearest'}); });
+  document.getElementById('edTest').addEventListener('click',()=>{ if(state!=='edit') edEnter(); edTest(false); cv.focus({preventScroll:true}); });
+  document.getElementById('edTestHere').addEventListener('click',()=>{ if(state!=='edit') edEnter(); edTest(true); cv.focus({preventScroll:true}); });
+  document.getElementById('edNew').addEventListener('click',()=>{ if(!confirmNew()) return; ED=edBlank(); edCam=0; edSaveLocal(); edEnter(); edMsg('新しいステージを作りはじめました'); });
+  document.getElementById('edPub').addEventListener('click',edPublish);
+  document.getElementById('edImg').addEventListener('change',edImportImg);
+  document.getElementById('edBgOff').addEventListener('click',()=>{ ED.bg=''; ED.bgAsset=''; edChanged(true); edSyncForm(); });
+  cv.addEventListener('pointermove',ev=>{ if(state==='edit') edPointer(ev,'move'); });
+  addEventListener('pointerup',ev=>{ if(state==='edit') edPointer(ev,'up'); });
+  cv.addEventListener('pointerleave',()=>{ edHover=null; });
+  cv.addEventListener('contextmenu',ev=>{ if(state==='edit') ev.preventDefault(); });
+  cv.addEventListener('wheel',ev=>{ if(state!=='edit') return; ev.preventDefault(); edCam+=(Math.abs(ev.deltaX)>Math.abs(ev.deltaY)?ev.deltaX:ev.deltaY); edCam=Math.max(0,Math.min(LW*TILE-W,edCam)); },{passive:false});
+}
+let edNewConfirmT=0; function confirmNew(){ const now=Date.now(); if(now-edNewConfirmT<4000) return true; edNewConfirmT=now; edMsg('もう一度「新しく作る」を押すと、今のステージを消して新しく作ります'); return false; }
+function edImportImg(ev){ const f=ev.target.files&&ev.target.files[0]; ev.target.value=''; if(!f) return; if(!/^image\//.test(f.type)){ edMsg('画像ファイルを選んでください'); return; }
+  const url=URL.createObjectURL(f); const im=new Image(); im.onload=()=>{ const s=Math.min(1,480/im.height,1600/im.width); const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(im.width*s)); c.height=Math.max(1,Math.round(im.height*s));
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(url); if(!ED) ED=edLoadLocal(); ED.bg=c.toDataURL('image/jpeg',0.72); ED.bgAsset=''; edChanged(true); edSyncForm(); edMsg('背景に画像を取り込みました'); };
+  im.onerror=()=>{ URL.revokeObjectURL(url); edMsg('この画像は読み込めませんでした'); }; im.src=url; }
+function drawImgBG(im){ const sw=im.naturalWidth*H/im.naturalHeight; if(!(sw>0)) return; const off=(camX*0.35)%sw; for(let x=-off;x<W;x+=sw) ctx.drawImage(im,x,0,sw,H); }
+
+/* みんなのステージ（公開） */
+let DB=null, USR=null, myId=null, iAmOwner=false, lvRows=[], lvTimer=0;
+function shrinkDataURL(src,maxH,q){ return new Promise(res=>{ const im=new Image(); im.onload=()=>{ const s=Math.min(1,maxH/im.height); const c=document.createElement('canvas'); c.width=Math.round(im.width*s); c.height=Math.round(im.height*s); c.getContext('2d').drawImage(im,0,0,c.width,c.height); res(c.toDataURL('image/jpeg',q)); }; im.onerror=()=>res(''); im.src=src; }); }
+function dataURLtoBlob(d){ const [h,b]=d.split(','); const bin=atob(b); const u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return new Blob([u],{type:(h.match(/data:([^;]+)/)||[])[1]||'image/jpeg'}); }
+async function edPublish(){ if(!ED) return; if(!ED.verified){ edMsg('まず「スタートからためす」でクリアしてください（クリアチェック）'); return; }
+  if(!DB){ edMsg('公開できません：サインインしているか、公開の準備ができているか確かめてください'); return; }
+  if(!myId) edMsg('公開しています…');
+  const btn=document.getElementById('edPub'); btn.disabled=true; edMsg('公開しています…');
+  try{
+    if(ED.bg&&!ED.bgAsset){ let as=null; try{ as=await window.claude.use('assets'); }catch(e){}
+      if(as){ try{ const r=await as.upload(dataURLtoBlob(ED.bg)); if(r&&r.id) ED.bgAsset=r.id; }catch(e){} } }
+    const d=edSerialize(ED,false); if(ED.bg&&!ED.bgAsset){ d.bg=await shrinkDataURL(ED.bg,240,0.6); }
+    d.author=myId||''; d.created=Date.now(); if(!d.name) d.name='名無しステージ';
+    const mine=ED.pubId&&lvRows.some(r=>r.id===ED.pubId&&r.d.author&&r.d.author===myId);
+    if(mine){ await DB.doc('levels/'+ED.pubId).set(d); edMsg('公開しているステージを上書きしました！'); }
+    else { const ref=DB.collection('levels').doc(); await ref.set(d); ED.pubId=ref.id; edMsg('公開しました！「みんなのステージ」に出ています'); }
+    edSaveLocal(); edStatus();
+  }catch(e){ edMsg(e&&e.code==='quota_exceeded'?'保存できる量がいっぱいです。古いステージを消してください':e&&e.code==='invalid_argument'?'公開する権限がありません（共有の設定で「コントリビューター」以上が必要です）':'公開できませんでした。少しあとでもう一度ためしてください'); }
+  btn.disabled=false; }
+async function edDelete(id){ if(!DB) return; try{ await DB.doc('levels/'+id).delete(); if(ED&&ED.pubId===id){ ED.pubId=''; edSaveLocal(); edStatus(); } }catch(e){ edMsg('消せませんでした'); } }
+function edPlay(id){ const r=lvRows.find(r=>r.id===id); if(!r) return; const e=edParse(r.d); edPlayAuthor=r.d.author||''; edToStage(e); edMode='play'; edPlayId=id; edFromHere=false; newGame('custom'); cv.focus({preventScroll:true}); cv.scrollIntoView({behavior:'smooth',block:'center'}); }
+function edCopy(id){ const r=lvRows.find(r=>r.id===id); if(!r) return; const e=edParse(r.d); const mine=r.d.author&&r.d.author===myId; e.pubId=mine?id:''; e.verified=false; if(!mine) e.name=(e.name||'').slice(0,24)+'（改造）'; ED=e; edCam=0; edSaveLocal(); edEnter(); edMsg(mine?'自分のステージを編集しています（公開すると上書きされます）':'コピーしました。自由に改造できます'); cv.scrollIntoView({behavior:'smooth',block:'center'}); }
+async function edRecordClear(){ if(!DB||!edPlayId||!myId) return; try{ await DB.doc('levels/'+edPlayId+'/clears/'+myId).set({t:Date.now()}); }catch(e){} }
+async function edRenderList(){ const box=document.getElementById('lvList'); if(!box) return; box.textContent='';
+  if(!lvRows.length){ const p=document.createElement('p'); p.className='note'; p.textContent='まだ公開されたステージはありません。最初の1つを作ってみよう！'; box.appendChild(p); return; }
+  let names={}; try{ if(USR&&USR.profiles){ const ids=[...new Set(lvRows.map(r=>r.d.author).filter(a=>typeof a==='string'&&a))]; if(ids.length) names=await USR.profiles(ids)||{}; } }catch(e){}
+  for(const r of lvRows){ const d=r.d, row=document.createElement('div'); row.className='lv';
+    const t=document.createElement('div'); t.className='lvt'; const b=document.createElement('b'); b.textContent=typeof d.name==='string'?d.name.slice(0,30):'名無しステージ'; t.appendChild(b);
+    const s=document.createElement('span'); const th=(ED_THEMES.find(x=>x[0]===d.theme)||['','?'])[1]; const nm=(d.author&&names[d.author]&&names[d.author].name)||'だれか';
+    s.textContent='作った人：'+nm+'　背景：'+(d.bg||d.bgAsset?'画像':th)+'　長さ：'+edEnd({goal:clampI(d.goal,10,LW-7)})+'マス'; t.appendChild(s); row.appendChild(t);
+    const bp=document.createElement('button'); bp.type='button'; bp.textContent='遊ぶ'; bp.addEventListener('click',()=>edPlay(r.id)); row.appendChild(bp);
+    const bc=document.createElement('button'); bc.type='button'; bc.textContent=d.author&&d.author===myId?'編集する':'コピーして改造'; bc.addEventListener('click',()=>edCopy(r.id)); row.appendChild(bc);
+    if((d.author&&d.author===myId)||iAmOwner){ const bd=document.createElement('button'); bd.type='button'; bd.textContent='消す'; let armed=0; bd.addEventListener('click',()=>{ if(Date.now()-armed<4000){ edDelete(r.id); } else { armed=Date.now(); bd.textContent='もう一度押すと消えます'; setTimeout(()=>{ bd.textContent='消す'; },4000); } }); row.appendChild(bd); }
+    box.appendChild(row); } }
+async function edInitDB(){ const st=document.getElementById('lvState');
+  try{ USR=await window.claude.use('user'); }catch(e){ USR=null; }
+  try{ if(USR){ myId=await USR.id(); iAmOwner=!!(await USR.isOwner()); } }catch(e){}
+  try{ DB=await window.claude.use('db'); }catch(e){ DB=null; }
+  if(!DB){ if(st) st.textContent='みんなのステージは、このページを開いているClaudeでサインインしていると見られます。'; return; }
+  if(st) st.textContent='読み込み中…'; lvTimer=setTimeout(()=>{ if(st) st.textContent='まだ読み込めていません。しばらく待ってください'; },10000);
+  DB.collection('levels').orderBy('created','desc').limit(100).onSnapshot(snap=>{ if(!snap.metadata.fromCache){ clearTimeout(lvTimer); if(st) st.textContent=''; }
+    lvRows=snap.docs.map(x=>({id:x.id,d:x.data()||{}})); edRenderList(); }, err=>{ clearTimeout(lvTimer); if(st) st.textContent='みんなのステージを読み込めませんでした'; });
+}
+edBuildPanel();
+(function tryDB(n){ if(window.claude&&typeof window.claude.use==='function') edInitDB(); else if(n<6) setTimeout(()=>tryDB(n+1),800); else { const st=document.getElementById('lvState'); if(st) st.textContent='みんなのステージは、Claudeで公開したページで使えます。'; } })(0);
+
 requestAnimationFrame(loop);
 }
 </script>
